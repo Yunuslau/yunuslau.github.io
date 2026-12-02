@@ -294,7 +294,13 @@ const P = [
     long:'An AI agent connected to Telegram that acts as a personal assistant. It holds natural conversations, remembers ongoing projects, and supports my daily routine together with my To-Do and Diary apps.',
     features:['Natural conversation straight from Telegram','Remembers ongoing projects and context','Works alongside my To-Do and Diary apps'],
     tags:['AI Agent','Telegram Bot'],
-    shots:[['hermes-1.webp','Hermes Agent greeting in Telegram'],['hermes-2.webp','Hermes sharing motivational quotes'],['hermes-3.webp','Hermes replying with quotes about life']] }
+    shots:[['hermes-1.webp','Hermes Agent greeting in Telegram'],['hermes-2.webp','Hermes sharing motivational quotes'],['hermes-3.webp','Hermes replying with quotes about life']] },
+  { id:'wilma', cat:'AI & Automation', name:'Wilma AI Assistant', label:'',
+    short:'Voice AI assistant in the browser — talk to Wilma and hear her answer, with a one-tap control panel for the whole AI stack.',
+    long:'Wilma is my personal AI assistant, built on the Hermes agent. The web app lets me talk to her by voice: the browser listens, Wilma thinks on the server, and she answers out loud and in text. A companion dashboard, Wilma Control, wakes the whole system with one tap — the server, Owl and Wilma on Telegram, and the voice web app — shows the status of each service, and shuts everything down automatically when idle to save cloud quota.',
+    features:['Talk by voice in the browser, or type — Wilma replies with speech and text','Conversation mode that listens again automatically after each reply','Wilma Control: turn the AI stack on or off in one tap and see each service’s status','Auto shutdown when idle to save Codespaces quota','Secure sign-in with an authenticator code; API keys stay on the server','Indonesian/English interface with light and dark themes'],
+    tags:['Hermes Agent','Voice AI','Node.js','Vercel'],
+    shots:[['wilma-1.webp','Wilma Control with all services running'],['wilma-2.webp','Wilma AI Assistant voice chat screen'],['wilma-3.webp','Wilma Control while Wilma is resting, with the Turn on button']] }
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -380,7 +386,11 @@ const P_ID = {
   hermes:{ short:'Agen AI pribadi di Telegram — asisten ramah yang bisa diajak ngobrol, memberi motivasi, dan mengingat proyek-proyek saya.',
     long:'Agen AI yang terhubung ke Telegram dan berperan sebagai asisten pribadi. Hermes bisa diajak ngobrol secara natural, mengingat proyek yang sedang berjalan, dan mendukung rutinitas harian saya bersama aplikasi To-Do dan Diary.',
     features:['Percakapan natural langsung dari Telegram','Mengingat proyek dan konteks yang sedang berjalan','Bekerja bersama aplikasi To-Do dan Diary saya'],
-    shots:['Sapaan Hermes Agent di Telegram','Hermes membagikan kutipan motivasi','Hermes membalas dengan kutipan tentang hidup'] }
+    shots:['Sapaan Hermes Agent di Telegram','Hermes membagikan kutipan motivasi','Hermes membalas dengan kutipan tentang hidup'] },
+  wilma:{ short:'Asisten AI suara di browser — ajak Wilma bicara dan dengarkan jawabannya, lengkap dengan panel kontrol satu ketukan untuk seluruh sistem AI.',
+    long:'Wilma adalah asisten AI pribadi saya yang dibangun di atas agen Hermes. Lewat aplikasi web ini saya bisa berbicara langsung dengan Wilma: browser mendengarkan, Wilma berpikir di server, lalu menjawab dengan suara dan teks. Dashboard pendampingnya, Wilma Control, menyalakan seluruh sistem dengan satu ketukan — server, Owl dan Wilma di Telegram, serta web suara — menampilkan status tiap layanan, dan mematikan semuanya otomatis saat tidak dipakai agar kuota cloud hemat.',
+    features:['Bicara dengan suara di browser, atau ketik — Wilma menjawab dengan suara dan teks','Mode ngobrol yang otomatis mendengar lagi setelah setiap jawaban','Wilma Control: nyalakan atau matikan sistem AI dengan satu ketukan dan lihat status tiap layanan','Mati otomatis saat tidak dipakai agar kuota Codespaces hemat','Login aman dengan kode authenticator; API key tetap di server','Tampilan bahasa Indonesia/Inggris dengan tema terang dan gelap'],
+    shots:['Wilma Control dengan semua layanan menyala','Layar ngobrol suara Wilma AI Assistant','Wilma Control saat Wilma istirahat, dengan tombol Nyalakan'] }
 };
 
 let lang = 'en';
