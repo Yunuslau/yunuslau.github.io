@@ -394,17 +394,17 @@ const P = [
   { id:'cakep', cat:'Apps', name:'CaKep Keuangan', demo:'https://cakep-keuangan-app.vercel.app/', label:'Open live demo',
     short:'Personal finance app that reads receipts with AI and fills in transactions automatically.',
     long:'CaKeP (Catatan Keuangan Pribadi) makes daily money tracking quick: snap a photo of a receipt and Gemini AI fills in the transaction for you. Balances are summarised for today, this week and this month, and the data feeds the finance reports in my Owl AI Assistant on Telegram.',
-    shots:[['cakep-1.webp','CaKep home: balance summary, receipt scan and manual entry (sample data)']],
+    shots:[['cakep-login.webp','Sign-in page: continue with Google or email'],['cakep-1.webp','CaKep home: balance summary, receipt scan and manual entry (sample data)'],['cakep-3.webp','Adding an expense manually with category and note (sample data)']],
     features:['Scan receipts with Gemini AI — transactions fill in automatically','Income, expenses and balance for today, this week and this month','Sign in with Google or email','Private by design: each user sees only their own data (Cloud Firestore)'], tags:['Finance','Gemini AI','Firebase','Personal App'] },
   { id:'todo', cat:'Apps', name:'To-Do List', demo:'https://personal-todo-list-hazel.vercel.app/', label:'Open live demo',
     short:'A simple personal to-do list to plan and track daily tasks.',
     long:'A lightweight personal to-do app for adding tasks, setting priorities and staying on top of the day.',
-    shots:[['todo-1.webp','Task list grouped by day with priority and status (sample data)']],
+    shots:[['todo-login.webp','Sign-in page: continue with Google or email'],['todo-1.webp','Task list grouped by day with priority and status (sample data)'],['todo-3.webp','Adding a task with date, time and priority (sample data)']],
     features:['Add and complete tasks','Status workflow and priorities','Simple, distraction-free design'], tags:['Productivity','Personal App'] },
   { id:'diary', cat:'Apps', name:'Diary', demo:'https://diary-app-ruddy-two.vercel.app/', label:'Open live demo',
     short:'A private daily journal where you can write or sketch your day.',
     long:'My Daily Notes is a calm, private journal. Each day gets its own entry, written in type mode or drawn by hand in sketch mode. Past days are locked once they close, so the diary stays an honest record, and entries can also be added from Telegram through my Owl AI Assistant.',
-    shots:[['diary-1.webp','Writing today’s entry in type mode (sample text)']],
+    shots:[['diary-login.webp','Sign-in page: continue with Google or email'],['diary-1.webp','Today’s page with a daily quote and a saved entry (sample text)'],['diary-3.webp','Editing an entry in type mode (sample text)']],
     features:['Type mode for writing and draw mode for hand sketches','One entry per day; past days lock to keep the record honest','Browse and re-read past notes by date','Sign in with Google or email; each user can only see their own notes'], tags:['Journaling','Firebase','Personal App'] },
   { id:'loundri', thumb:'web-loundri-v2.webp', cat:'Apps', name:'Loundri', demo:'https://loundri-rho.vercel.app/', label:'Open live demo',
     short:'Pickup-and-delivery laundry app with real-time status tracking and transparent pricing.',
@@ -436,7 +436,7 @@ const P = [
     shots:[['wilma-chat-en.webp','Chatting with Wilma in English'],['wilma-chat-id.webp','Asking Wilma about the Jakarta weather in Indonesian'],['wilma-1.webp','Wilma Control with all services running'],['wilma-3.webp','Wilma Control while Wilma is resting, with the Turn on button']] }
 ];
 
-const SHOT_SIZE = {'todo-1.webp':[508,840],'cakep-1.webp':[507,840],'diary-1.webp':[504,840],'connect-1.webp':[388,840],'connect-2.webp':[388,840],'connect-3.webp':[388,840],'vault-1.webp':[388,840],'vault-2.webp':[388,840],'hermes-1.webp':[463,840],'hermes-2.webp':[451,840],'hermes-3.webp':[447,840],'owl-1.webp':[709,840],'owl-2.webp':[589,840],'owl-3.webp':[884,796],'owl-4.webp':[749,840],'owl-5.webp':[442,840],'wilma-1.webp':[388,840],'wilma-3.webp':[388,840],'wilma-chat-en.webp':[444,840],'wilma-chat-id.webp':[444,840],'xau-1.webp':[449,840],'xau-2.webp':[443,840],'xau-3.webp':[441,840]};
+const SHOT_SIZE = {'todo-login.webp':[388,840],'todo-3.webp':[490,840],'cakep-login.webp':[388,840],'cakep-3.webp':[444,840],'diary-login.webp':[388,840],'diary-3.webp':[499,840],'todo-1.webp':[508,840],'cakep-1.webp':[507,840],'diary-1.webp':[504,840],'connect-1.webp':[388,840],'connect-2.webp':[388,840],'connect-3.webp':[388,840],'vault-1.webp':[388,840],'vault-2.webp':[388,840],'hermes-1.webp':[463,840],'hermes-2.webp':[451,840],'hermes-3.webp':[447,840],'owl-1.webp':[709,840],'owl-2.webp':[589,840],'owl-3.webp':[884,796],'owl-4.webp':[749,840],'owl-5.webp':[442,840],'wilma-1.webp':[388,840],'wilma-3.webp':[388,840],'wilma-chat-en.webp':[444,840],'wilma-chat-id.webp':[444,840],'xau-1.webp':[449,840],'xau-2.webp':[443,840],'xau-3.webp':[441,840]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const featuredEl = document.getElementById('featured'), minisEl = document.getElementById('minis'), ecoEl = document.getElementById('eco');
 const FEATURED = ['wilma','xau','owl'];
@@ -515,13 +515,13 @@ const P_ID = {
   vault:{ shots:['Beranda brankas dengan folder dan peringatan kedaluwarsa (data contoh)','Detail dokumen dengan tombol Save dan Share (data contoh)'], short:'Tempat aman untuk menyimpan dokumen pribadi seperti KTP dan SIM.',
     long:'Brankas digital pribadi untuk dokumen penting — KTP, SIM, paspor, dan lainnya — agar tertata rapi dan siap saat dibutuhkan.',
     features:['Foto kartu dan Gemini AI membaca jenis, nama, nomor, dan tanggal kedaluwarsa','Folder untuk merapikan KTP, SIM, paspor, dan KK','Peringatan saat dokumen akan kedaluwarsa dalam 30 hari','Kunci PIN; dokumen tetap tersimpan di perangkat sendiri','Simpan atau bagikan dokumen dengan satu ketukan'] },
-  cakep:{ shots:['Beranda CaKep: ringkasan saldo, scan struk, dan input manual (data contoh)'], short:'Aplikasi keuangan pribadi yang membaca struk dengan AI dan mengisi transaksi secara otomatis.',
+  cakep:{ shots:['Halaman masuk: lanjut dengan Google atau email','Beranda CaKep: ringkasan saldo, scan struk, dan input manual (data contoh)','Menambah pengeluaran manual dengan kategori dan catatan (data contoh)'], short:'Aplikasi keuangan pribadi yang membaca struk dengan AI dan mengisi transaksi secara otomatis.',
     long:'CaKeP (Catatan Keuangan Pribadi) membuat pencatatan uang harian jadi cepat: foto struk belanja dan Gemini AI akan mengisi transaksinya untuk Anda. Saldo dirangkum untuk hari ini, minggu ini, dan bulan ini, dan datanya dipakai untuk laporan keuangan di Owl AI Assistant saya di Telegram.',
     features:['Scan struk dengan Gemini AI — transaksi terisi otomatis','Pemasukan, pengeluaran, dan saldo hari ini, minggu ini, dan bulan ini','Masuk dengan Google atau email','Privat sejak awal: setiap pengguna hanya melihat datanya sendiri (Cloud Firestore)'] },
-  todo:{ shots:['Daftar tugas per hari dengan prioritas dan status (data contoh)'], short:'Daftar tugas pribadi yang sederhana untuk merencanakan dan memantau tugas harian.',
+  todo:{ shots:['Halaman masuk: lanjut dengan Google atau email','Daftar tugas per hari dengan prioritas dan status (data contoh)','Menambah tugas dengan tanggal, jam, dan prioritas (data contoh)'], short:'Daftar tugas pribadi yang sederhana untuk merencanakan dan memantau tugas harian.',
     long:'Aplikasi to-do ringan untuk menambah tugas, mengatur prioritas, dan tetap terkendali sepanjang hari.',
     features:['Tambah dan selesaikan tugas','Alur status dan prioritas','Desain sederhana tanpa distraksi'] },
-  diary:{ shots:['Menulis catatan hari ini dengan mode ketik (teks contoh)'], short:'Jurnal harian pribadi tempat Anda bisa menulis atau menggambar hari Anda.',
+  diary:{ shots:['Halaman masuk: lanjut dengan Google atau email','Halaman hari ini dengan kutipan harian dan catatan tersimpan (teks contoh)','Mengedit catatan dengan mode ketik (teks contoh)'], short:'Jurnal harian pribadi tempat Anda bisa menulis atau menggambar hari Anda.',
     long:'My Daily Notes adalah jurnal pribadi yang tenang. Setiap hari punya catatannya sendiri, ditulis dengan mode ketik atau digambar tangan dengan mode sketsa. Hari yang sudah lewat akan terkunci sehingga diary tetap menjadi catatan yang jujur, dan catatan juga bisa ditambahkan dari Telegram lewat Owl AI Assistant saya.',
     features:['Mode ketik untuk menulis dan mode gambar untuk sketsa tangan','Satu catatan per hari; hari yang lewat terkunci agar catatan tetap jujur','Telusuri dan baca kembali catatan lama berdasarkan tanggal','Masuk dengan Google atau email; setiap pengguna hanya bisa melihat catatannya sendiri'] },
   loundri:{ short:'Aplikasi laundry antar-jemput dengan pelacakan status real-time dan harga transparan.',
