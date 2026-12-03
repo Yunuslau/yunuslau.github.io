@@ -16,126 +16,152 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#111317;--muted:#4B5058;--soft:#6B7079;--line:#ECECEE;--line2:#E6E7EA;--bg2:#FAFAFA;--tile:#F5F5F6;--accent:#1D4ED8}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600 700;font-display:swap;src:url("fonts/bricolage-grotesque-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600 700;font-display:swap;src:url("fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/schibsted-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --ink:#111317;--ink-hover:#2A2D33;--on-ink:#FFFFFF;--muted:#4B5058;--soft:#6B7079;
+  --bg:#FFFFFF;--surface:#FFFFFF;--bg2:#FAFAFA;--tile:#F5F5F6;--chip:#F3F4F6;--bar:#EEEFF1;
+  --line:#ECECEE;--line2:#E6E7EA;--line-strong:#D9DADE;--line-hover:#C9CBD0;
+  --accent:#1D4ED8;--accent-soft:#DBE4FB;
+  --shadow:rgba(17,19,23,.06);--shadow-2:rgba(17,19,23,.08);--scrim:rgba(17,19,23,.45);--hint:rgba(17,19,23,.85);--header-bg:rgba(255,255,255,.92);
+  --font-display:"Bricolage Grotesque","Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{text-underline-offset:.18em}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--on-ink);padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
 .btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#2a2d33;color:#fff}
-.btn-light{background:#fff;color:var(--ink);border-color:#D9DADE}
-.btn-light:hover{background:#F3F4F6;color:var(--ink)}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
-header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.logo{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.btn-dark{background:var(--ink);color:var(--on-ink)}
+.btn-dark:hover{background:var(--ink-hover);color:var(--on-ink)}
+.btn-light{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn-light:hover{background:var(--chip);color:var(--ink)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--header-bg);backdrop-filter:blur(8px);z-index:10}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.02em}
 nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-left:auto}
 nav a{padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
 nav a:hover{color:var(--ink)}
-nav a.btn{padding:11px 18px;font-size:15px;color:#fff}
+nav a.btn{padding:11px 18px;font-size:15px;color:var(--on-ink)}
 .head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.lang{position:relative;display:inline-flex;align-items:center;background:#F3F4F6;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang{position:relative;display:inline-flex;align-items:center;background:var(--chip);border:1px solid var(--line2);border-radius:999px;padding:3px}
 .lang-icon{display:flex;align-items:center;padding:0 6px 0 8px;color:var(--soft)}
 .lang-track{position:relative;display:inline-flex}
-.lang-pill{position:absolute;top:0;bottom:0;left:0;width:50%;background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(17,19,23,.08),0 2px 8px rgba(17,19,23,.08);transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+.lang-pill{position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px var(--shadow-2),0 2px 8px var(--shadow-2);transition:transform .28s cubic-bezier(.16,1,.3,1)}
 .lang[data-lang="id"] .lang-pill{transform:translateX(100%)}
-.lang button{position:relative;z-index:1;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;min-width:46px;min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:color .2s}
+.lang button{position:relative;z-index:1;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;min-width:48px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:color .2s}
 .lang button:hover{color:var(--ink)}
 .lang button[aria-pressed="true"]{color:var(--ink)}
 .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main,#contact{transition:opacity .18s ease}
-body.swapping main,body.swapping #contact{opacity:.35}
-@media (prefers-reduced-motion:reduce){.lang-pill,main,#contact{transition:none}}
+main{transition:opacity .18s ease}
+body.swapping main{opacity:.35}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lang-pill,.lang button,main,.card,.browser-shot .hint{transition:none}.card:hover{transform:none}}
 .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:88px;padding-bottom:88px}
 .hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.eyebrow{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-h1{margin:0;font-weight:700;font-size:clamp(38px,5.5vw,58px);line-height:1.06;letter-spacing:-.035em}
-.lead{margin:0;font-size:19px;line-height:1.65;color:var(--muted);max-width:600px}
+h1,h2,h3{font-family:var(--font-display)}
+h1{margin:0;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.04;letter-spacing:-.035em}
+.lead{margin:0;font-size:19px;line-height:1.6;color:var(--muted);max-width:31em}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hero-photo{flex:1 1 280px;display:flex;justify-content:center}
+.hero-photo{flex:1 1 min(280px,100%);min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;margin:0}
 .hero-photo img{width:300px;max-width:100%;height:auto;aspect-ratio:300/380;object-fit:cover;object-position:center top;border-radius:16px;border:1px solid var(--line)}
+.hero-photo figcaption{width:300px;max-width:100%;display:flex;flex-direction:column;gap:2px}
+.id-name{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.id-role{font-weight:600;color:var(--accent)}
+.id-loc{color:var(--soft);font-size:15px}
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:32px;padding-bottom:32px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat b{display:block;font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:-.025em}
 .stat span{color:var(--soft);font-size:15px}
-section h2{margin:0;font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .work{padding-top:96px;padding-bottom:48px}
 .work-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
 .work-head p{margin:10px 0 0;color:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:8px;cursor:pointer;background:#fff;color:var(--muted);border:1px solid #D9DADE}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s, box-shadow .15s, transform .15s}
-.card:hover{border-color:#C9CBD0;box-shadow:0 8px 24px rgba(17,19,23,.06);transform:translateY(-2px)}
+.filters button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:8px;cursor:pointer;background:var(--surface);color:var(--muted);border:1px solid var(--line-strong)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:14px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1)}
+.card:has(.card-open:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.card-open{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:inherit}
+.card-open:focus-visible{outline:none}
+.card-open::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card:hover{border-color:var(--line-hover);box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px)}
 .thumb{height:170px;background:var(--tile);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px}
 .thumb.web{padding:16px 16px 0;align-items:flex-end}
-.thumb.web img{border-radius:8px 8px 0 0;border:1px solid var(--line2);border-bottom:0;box-shadow:0 2px 10px rgba(17,19,23,.06)}
-.mock{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:14px 16px;width:76%;display:flex;flex-direction:column;gap:8px}
-.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#D9DADE;display:block}
+.thumb.web img{border-radius:8px 8px 0 0;border:1px solid var(--line2);border-bottom:0;box-shadow:0 2px 10px var(--shadow)}
+.mock{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:14px 16px;width:76%;display:flex;flex-direction:column;gap:8px}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong);display:block}
 .mock b{font-size:16px}
-.bar{height:6px;border-radius:3px;background:#EEEFF1}
+.bar{height:6px;border-radius:3px;background:var(--bar)}
 .card-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
 .cat{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
-.card-title{font-size:20px;font-weight:700;letter-spacing:-.01em}
-.card-text{color:var(--muted);font-size:15px;line-height:1.55}
+.card-title{margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.card-text{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tags span{font-size:12px;padding:4px 10px;border-radius:6px;background:#F3F4F6;color:var(--muted);font-weight:500}
+.tags span{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--chip);color:var(--muted);font-weight:500}
 .more{margin-top:auto;padding-top:12px;font-weight:600;font-size:14px}
 .about{display:flex;flex-wrap:wrap;gap:48px;padding-top:72px;padding-bottom:72px;border-top:1px solid var(--line)}
 .about>div:first-child{flex:1 1 300px;min-width:0}
 .about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--muted)}
-.about-text p{margin:0}
+.about-text p{margin:0;max-width:56ch}
 .skills{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
 .skills span{padding:7px 12px;border-radius:6px;border:1px solid var(--line2);font-size:14px;color:var(--ink)}
-.contact{border-top:1px solid var(--line);background:var(--bg2)}
+.contact,.site-footer{background:var(--bg2)}
+.contact{border-top:1px solid var(--line)}
 .contact .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px}
-.contact p{margin:10px 0 0;color:var(--soft);font-size:17px}
+.contact p{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:46ch}
 .contact-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
 .contact-main{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.qr{flex:0 1 auto;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:16px 20px 16px 16px}
+.qr{flex:0 1 auto;display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:16px 20px 16px 16px}
 .qr img{width:112px;height:112px;display:block}
 .qr b{display:block;font-size:15px;margin-bottom:4px}
 .qr span{font-size:14px;color:var(--soft);line-height:1.5;display:block;max-width:180px}
 .btn svg{vertical-align:-3px;margin-right:8px}
-footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid var(--line)}
+.site-footer .wrap{color:var(--soft);font-size:14px;padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line)}
 /* modal */
-.overlay{position:fixed;inset:0;background:rgba(17,19,23,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.overlay{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .overlay.open{display:flex}
-.dialog{background:#fff;border-radius:16px;width:100%;max-width:780px;max-height:92vh;overflow-y:auto}
+.dialog{background:var(--surface);border-radius:16px;width:100%;max-width:780px;max-height:92vh;overflow-y:auto}
 .shots{background:var(--tile);border-bottom:1px solid var(--line);padding:28px 32px;display:flex;gap:16px;overflow-x:auto}
 .shots img{height:380px;width:auto;border-radius:10px;border:1px solid var(--line2);flex-shrink:0}
 .preview{background:var(--tile);border-bottom:1px solid var(--line);padding:32px}
-.browser{background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.browser{background:var(--surface);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
 .browser-bar{display:flex;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line);align-items:center;font-size:12px;color:var(--soft)}
-.browser-bar i{width:9px;height:9px;border-radius:50%;background:#D9DADE;display:block}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong);display:block}
 .browser-bar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .browser-shot{display:block;position:relative;text-decoration:none;color:inherit}
 .browser-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.browser-shot .hint{position:absolute;right:12px;bottom:12px;background:rgba(17,19,23,.85);color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .15s}
+.browser-shot .hint{position:absolute;right:12px;bottom:12px;background:var(--hint);color:var(--on-ink);font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .15s}
 .browser-shot:hover .hint,.browser-shot:focus-visible .hint{opacity:1}
 .browser-empty{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--tile)}
 .browser-empty .mock{width:60%}
 .d-body{padding:32px;display:flex;flex-direction:column;gap:18px}
 .d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.d-top h3{margin:6px 0 0;font-size:28px;letter-spacing:-.02em}
-.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.d-body p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
+.d-top h3{margin:6px 0 0;font-size:30px;letter-spacing:-.025em;line-height:1.1}
+.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.d-body p{margin:0;font-size:16px;line-height:1.65;color:var(--muted);max-width:68ch}
 .features{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .features li{display:flex;gap:10px;font-size:15px;color:var(--muted)}
 .features li::before{content:"—";color:var(--accent);font-weight:700}
 @media (max-width:640px){
-  header .wrap{row-gap:6px}
-  .logo{order:1}
-  .lang-slot{order:2;margin-left:auto}
-  nav{order:3;width:100%;margin-left:-14px}
+  nav{display:none}
+  .lang-slot{margin-left:auto}
 }
+@media (max-width:380px){.lang-icon{display:none}}
 @media (max-width:600px){
   .hero{padding-top:48px;padding-bottom:56px}
   .shots{padding:20px}.shots img{height:300px}
@@ -145,6 +171,7 @@ footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid va
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header>
   <div class="wrap">
@@ -156,7 +183,7 @@ footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid va
     </nav>
     <div class="lang-slot">
       <div class="lang" id="lang" role="group" aria-label="Language" data-lang="en">
-        <span class="lang-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="lang-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
         <span class="lang-track">
           <span class="lang-pill" aria-hidden="true"></span>
           <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English">EN</button>
@@ -167,20 +194,20 @@ footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid va
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="wrap hero">
     <div class="hero-text">
-      <div class="eyebrow"><span style="color:#1D4ED8">VIBE CODER &amp; AI BUILDER</span> · <span style="color:#6B7079;white-space:nowrap">Jakarta, Indonesia</span></div>
       <h1 data-i18n="hero.title">I build web apps and AI assistants that just&nbsp;work.</h1>
-      <p class="lead" data-i18n="hero.lead">From e-commerce platforms and trading dashboards to Telegram bots that run your day — I turn ideas into working products. My background in QA and IT support means I test like a user and build for the long run.</p>
+      <p class="lead" data-i18n="hero.lead">From e-commerce platforms and trading dashboards to Telegram bots that run your day, I turn ideas into working products. My background in QA and IT support means I test like a user and build for the long run.</p>
       <div class="row">
         <a href="#work" class="btn btn-dark" data-i18n="hero.cta">View my work</a>
         <a href="yunus-lau.vcf" class="btn btn-light" data-i18n="save">Save contact</a>
       </div>
     </div>
-    <div class="hero-photo">
+    <figure class="hero-photo">
       <img src="images/yunus.webp" data-i18n-alt="hero.alt" alt="Portrait of Yunus Lau" width="600" height="799" fetchpriority="high">
-    </div>
+      <figcaption><span class="id-name">Yunus Lau</span><span class="id-role">Vibe Coder &amp; AI Builder</span><span class="id-loc">Jakarta, Indonesia</span></figcaption>
+    </figure>
   </section>
 
   <div class="stats">
@@ -205,14 +232,13 @@ footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid va
   <section id="about" class="wrap about">
     <div><h2 data-i18n="about.title">From keeping systems running to building my own.</h2></div>
     <div class="about-text">
-      <p data-i18n="about.p1">Since 2018 I’ve worked in deployment, QA and IT support — testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.</p>
-      <p data-i18n="about.p2">Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly — e-commerce sites, trading dashboards, personal productivity apps and AI agents — and I test everything as carefully as I did in QA.</p>
+      <p data-i18n="about.p1">Since 2018 I’ve worked in deployment, QA and IT support: testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.</p>
+      <p data-i18n="about.p2">Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly, whether it’s an e-commerce site, a trading dashboard, a productivity app or an AI agent. And I test everything as carefully as I did in QA.</p>
       <div class="skills">
         <span>HTML &amp; JavaScript</span><span>React + Tailwind</span><span>Python</span><span>Vibe Coding</span><span data-i18n="skill.n8n">n8n Automation</span><span>Hermes Agent</span><span data-i18n="skill.tg">Telegram Bots</span><span data-i18n="skill.qa">QA &amp; Testing</span><span>Claude Code</span><span>Google AI Studio</span><span>ChatGPT</span><span>Gemini AI</span>
       </div>
     </div>
   </section>
-</main>
 
 <section id="contact" class="contact">
   <div class="wrap">
@@ -225,19 +251,21 @@ footer{color:var(--soft);font-size:14px;padding-top:40px;border-top:1px solid va
         <div class="row">
           <a href="mailto:yunuslau@gmail.com" class="btn btn-dark">yunuslau@gmail.com</a>
           <a href="https://wa.me/6283890844979" target="_blank" rel="noopener" class="btn btn-light">WhatsApp · +62 838 9084 4979</a>
-        </div>
-        <div class="row">
           <a href="yunus-lau.vcf" class="btn btn-light"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="save">Save contact</span></a>
         </div>
       </div>
       <div class="qr">
         <img src="images/qr.png" data-i18n-alt="qr.alt" alt="QR code linking to yunuslau.github.io" width="112" height="112">
-        <div><b data-i18n="qr.title">Scan to open</b><span data-i18n="qr.sub">Share this portfolio from your phone — yunuslau.github.io</span></div>
+        <div><b data-i18n="qr.title">Scan to open</b><span data-i18n="qr.sub">Share this portfolio from your phone: yunuslau.github.io</span></div>
       </div>
     </div>
-    <footer>© <span id="year">2026</span> Yunus Lau, S.Kom. · Jakarta</footer>
   </div>
 </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© <span id="year">2026</span> Yunus Lau, S.Kom. · Jakarta</div>
+</footer>
 
 <div class="overlay" id="overlay" aria-hidden="true">
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="d-title" id="dialog"></div>
@@ -314,17 +342,17 @@ const UI = {
     'meta.title':'Yunus Lau – Web Apps & AI Assistants That Just Work',
     'nav.work':'Work','nav.about':'About','nav.contact':'Get in touch',
     'hero.title':'I build web apps and AI assistants that just&nbsp;work.',
-    'hero.lead':'From e-commerce platforms and trading dashboards to Telegram bots that run your day — I turn ideas into working products. My background in QA and IT support means I test like a user and build for the long run.',
+    'hero.lead':'From e-commerce platforms and trading dashboards to Telegram bots that run your day, I turn ideas into working products. My background in QA and IT support means I test like a user and build for the long run.',
     'hero.cta':'View my work','save':'Save contact','hero.alt':'Portrait of Yunus Lau',
     'stat.projects':'Projects built','stat.since':'Since 2018','stat.it':'Working in IT professionally','stat.what':'Web · Apps · AI','stat.build':'What I build',
     'work.title':'Selected work','work.sub':'Click a project for details and a live demo.',
     'about.title':'From keeping systems running to building my own.',
-    'about.p1':'Since 2018 I’ve worked in deployment, QA and IT support — testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.',
-    'about.p2':'Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly — e-commerce sites, trading dashboards, personal productivity apps and AI agents — and I test everything as carefully as I did in QA.',
+    'about.p1':'Since 2018 I’ve worked in deployment, QA and IT support: testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.',
+    'about.p2':'Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly, whether it’s an e-commerce site, a trading dashboard, a productivity app or an AI agent. And I test everything as carefully as I did in QA.',
     'skill.n8n':'n8n Automation','skill.tg':'Telegram Bots','skill.qa':'QA &amp; Testing',
     'contact.title':'Let’s work together','contact.sub':'Have an idea for an app or website? I’d be glad to help bring it to life.',
-    'qr.title':'Scan to open','qr.sub':'Share this portfolio from your phone — yunuslau.github.io','qr.alt':'QR code linking to yunuslau.github.io',
-    'lang.group':'Language',
+    'qr.title':'Scan to open','qr.sub':'Share this portfolio from your phone: yunuslau.github.io','qr.alt':'QR code linking to yunuslau.github.io',
+    'lang.group':'Language','skip':'Skip to content',
     'f.All':'All','f.Websites':'Websites','f.Apps':'Apps','f.AI & Automation':'AI & Automation',
     'more':'View project →','features':'Key features','close':'Close','shot':'Screenshot of',
     'l.demo':'Open live demo','l.site':'Open website'
@@ -333,17 +361,17 @@ const UI = {
     'meta.title':'Yunus Lau – Aplikasi Web & Asisten AI yang Benar-Benar Berfungsi',
     'nav.work':'Karya','nav.about':'Tentang','nav.contact':'Hubungi saya',
     'hero.title':'Saya membangun aplikasi web dan asisten AI yang <span style="white-space:nowrap">benar-benar</span> berfungsi.',
-    'hero.lead':'Dari platform e-commerce dan dashboard trading hingga bot Telegram yang membantu aktivitas harian — saya mewujudkan ide menjadi produk yang siap dipakai. Latar belakang di QA dan IT support membuat saya menguji seperti pengguna dan membangun untuk jangka panjang.',
+    'hero.lead':'Dari platform e-commerce dan dashboard trading hingga bot Telegram yang membantu aktivitas harian, saya mewujudkan ide menjadi produk yang siap dipakai. Latar belakang di QA dan IT support membuat saya menguji seperti pengguna dan membangun untuk jangka panjang.',
     'hero.cta':'Lihat karya saya','save':'Simpan kontak','hero.alt':'Foto Yunus Lau',
     'stat.projects':'Proyek dibuat','stat.since':'Sejak 2018','stat.it':'Berkarier profesional di bidang IT','stat.what':'Web · Aplikasi · AI','stat.build':'Yang saya buat',
     'work.title':'Karya pilihan','work.sub':'Klik proyek untuk melihat detail dan demo langsung.',
     'about.title':'Dari menjaga sistem tetap berjalan hingga membangun produk sendiri.',
-    'about.p1':'Sejak 2018 saya bekerja di bidang deployment, QA, dan IT support — menguji aplikasi, memperbaiki yang bermasalah, dan melatih para penggunanya. Bertahun-tahun di sisi itu mengajarkan saya apa yang paling penting: software harus sederhana, andal, dan mudah dipelajari.',
-    'about.p2':'Kini saya membawa pola pikir itu ke dalam membangun. Bersama Claude Code sebagai partner coding AI, saya bisa mewujudkan ide menjadi produk dengan cepat — situs e-commerce, dashboard trading, aplikasi produktivitas pribadi, hingga agen AI — dan setiap hasilnya saya uji secermat saat saya bekerja di QA.',
+    'about.p1':'Sejak 2018 saya bekerja di bidang deployment, QA, dan IT support: menguji aplikasi, memperbaiki yang bermasalah, dan melatih para penggunanya. Bertahun-tahun di sisi itu mengajarkan saya apa yang paling penting: software harus sederhana, andal, dan mudah dipelajari.',
+    'about.p2':'Kini saya membawa pola pikir itu ke dalam membangun. Bersama Claude Code sebagai partner coding AI, saya bisa mewujudkan ide menjadi produk dengan cepat, baik situs e-commerce, dashboard trading, aplikasi produktivitas, maupun agen AI. Setiap hasilnya saya uji secermat saat saya bekerja di QA.',
     'skill.n8n':'Otomasi n8n','skill.tg':'Bot Telegram','skill.qa':'QA &amp; Pengujian',
     'contact.title':'Mari bekerja sama','contact.sub':'Punya ide untuk aplikasi atau website? Saya siap membantu mewujudkannya.',
-    'qr.title':'Pindai untuk membuka','qr.sub':'Bagikan portfolio ini dari HP Anda — yunuslau.github.io','qr.alt':'Kode QR menuju yunuslau.github.io',
-    'lang.group':'Bahasa',
+    'qr.title':'Pindai untuk membuka','qr.sub':'Bagikan portfolio ini dari HP Anda: yunuslau.github.io','qr.alt':'Kode QR menuju yunuslau.github.io',
+    'lang.group':'Bahasa','skip':'Langsung ke konten',
     'f.All':'Semua','f.Websites':'Website','f.Apps':'Aplikasi','f.AI & Automation':'AI & Otomasi',
     'more':'Lihat proyek →','features':'Fitur utama','close':'Tutup','shot':'Tangkapan layar',
     'l.demo':'Buka demo langsung','l.site':'Buka website'
@@ -443,20 +471,21 @@ function renderFilters(){
 }
 function renderGrid(){
   grid.innerHTML = P.filter(p => current==='All' || p.cat===current).map(p => `
-    <button type="button" class="card" data-id="${p.id}">
+    <article class="card" data-id="${p.id}">
       ${thumb(p)}
       <div class="card-body">
         <div class="cat">${esc(t('f.'+p.cat))}</div>
-        <div class="card-title">${esc(p.name)}</div>
-        <div class="card-text">${esc(tp(p,'short'))}</div>
+        <h3 class="card-title"><button type="button" class="card-open">${esc(p.name)}</button></h3>
+        <p class="card-text">${esc(tp(p,'short'))}</p>
         <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-        <div class="more">${esc(t('more'))}</div>
+        <div class="more" aria-hidden="true">${esc(t('more'))}</div>
       </div>
-    </button>`).join('');
+    </article>`).join('');
 }
-function openProject(id, rerender){
+const backdrop = () => [document.querySelector('header'), document.querySelector('main'), document.querySelector('.site-footer'), document.querySelector('.skip')];
+function openProject(id, rerender, opener){
   const p = P.find(x => x.id===id); if(!p) return;
-  if (!rerender) lastFocus = document.activeElement;
+  if (!rerender) lastFocus = opener || document.activeElement;
   openId = id;
   const media = p.shots
     ? `<div class="shots">${p.shots.map((s,i)=>`<img src="images/${s[0]}" alt="${esc(shotAlt(p,i))}">`).join('')}</div>`
@@ -468,7 +497,7 @@ function openProject(id, rerender){
       <div class="d-top">
         <div><div class="cat">${esc(t('f.'+p.cat))}</div><h3 id="d-title">${esc(p.name)}</h3></div>
         <button type="button" class="close" aria-label="${esc(t('close'))}" data-close>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111317" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <p>${esc(tp(p,'long'))}</p>
@@ -478,18 +507,30 @@ function openProject(id, rerender){
       ${p.demo ? `<div class="row"><a class="btn btn-dark" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(labelOf(p))} ↗</a></div>` : ''}
     </div>`;
   overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+  backdrop().forEach(el => { if (el) el.inert = true; });
   document.body.style.overflow = 'hidden';
   if (!rerender) dialog.querySelector('[data-close]').focus();
 }
 function closeProject(){
   overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
+  backdrop().forEach(el => { if (el) el.inert = false; });
   document.body.style.overflow = ''; dialog.innerHTML = ''; openId = null;
   if (lastFocus) lastFocus.focus();
 }
 filters.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; current = b.dataset.f; renderFilters(); renderGrid(); });
-grid.addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id); });
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id, false, c.querySelector('.card-open')); });
 overlay.addEventListener('click', e => { if (e.target===overlay || e.target.closest('[data-close]')) closeProject(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape' && overlay.classList.contains('open')) closeProject(); });
+document.addEventListener('keydown', e => {
+  if (!overlay.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeProject(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (!dialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 document.getElementById('count').textContent = P.length;
 document.getElementById('year').textContent = new Date().getFullYear();
 (function initLang(){
