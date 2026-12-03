@@ -29,7 +29,7 @@
   --ink:#111317;--ink-hover:#2A2D33;--on-ink:#FFFFFF;--muted:#4B5058;--soft:#6B7079;
   --bg:#FFFFFF;--surface:#FFFFFF;--bg2:#FAFAFA;--tile:#F5F5F6;--chip:#F3F4F6;--bar:#EEEFF1;
   --line:#ECECEE;--line2:#E6E7EA;--line-strong:#D9DADE;--line-hover:#C9CBD0;
-  --accent:#1D4ED8;--accent-soft:#DBE4FB;--pill:#FFFFFF;--ok:#15803D;--ok-soft:#DCFCE7;
+  --accent:#1D4ED8;--accent-soft:#DBE4FB;--pill:#FFFFFF;
   --shadow:rgba(17,19,23,.06);--shadow-2:rgba(17,19,23,.08);--scrim:rgba(17,19,23,.45);--hint:rgba(17,19,23,.85);--header-bg:rgba(255,255,255,.92);
   --font-display:"Bricolage Grotesque","Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -39,7 +39,7 @@
   --ink:#ECEEF2;--ink-hover:#D3D7DE;--on-ink:#0E1013;--muted:#B6BBC4;--soft:#9CA2AC;
   --bg:#0E1013;--surface:#16191E;--bg2:#121418;--tile:#1C1F25;--chip:#23272E;--bar:#2B2F37;
   --line:#22262D;--line2:#2A2E36;--line-strong:#3A3F48;--line-hover:#4B515B;
-  --accent:#8AB0FF;--accent-soft:#25407A;--pill:#363B44;--ok:#4ADE80;--ok-soft:#14532D;
+  --accent:#8AB0FF;--accent-soft:#25407A;--pill:#363B44;
   --shadow:rgba(0,0,0,.35);--shadow-2:rgba(0,0,0,.45);--scrim:rgba(0,0,0,.62);--hint:rgba(14,16,19,.9);--header-bg:rgba(14,16,19,.88);
   color-scheme:dark;
 }}
@@ -89,8 +89,6 @@ h1{margin:0;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.04;le
 .hero-photo{flex:1 1 min(280px,100%);min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;margin:0}
 .hero-photo img{width:300px;max-width:100%;height:auto;aspect-ratio:300/380;object-fit:cover;object-position:center top;border-radius:16px;border:1px solid var(--line)}
 .hero-photo figcaption{width:300px;max-width:100%;display:flex;flex-direction:column;gap:2px}
-.id-status{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:500;color:var(--muted)}
-.id-status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
 .id-role{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--accent)}
 .id-loc{color:var(--soft);font-size:15px}
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -282,7 +280,7 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
     </div>
     <figure class="hero-photo">
       <img src="images/yunus.webp" data-i18n-alt="hero.alt" alt="Portrait of Yunus Lau" width="600" height="799" fetchpriority="high">
-      <figcaption><span class="id-role">Vibe Coder &amp; AI Builder</span><span class="id-loc">Jakarta, Indonesia</span><span class="id-status"><i aria-hidden="true"></i><span data-i18n="status">Open to new projects</span></span></figcaption>
+      <figcaption><span class="id-role">Vibe Coder &amp; AI Builder</span><span class="id-loc">Jakarta, Indonesia</span></figcaption>
     </figure>
   </section>
 
@@ -440,7 +438,7 @@ const UI = {
     'skill.n8n':'n8n Automation','skill.tg':'Telegram Bots','skill.qa':'QA &amp; Testing',
     'contact.title':'Let’s work together','contact.sub':'Have an idea for an app or website? I’d be glad to help bring it to life.',
     'qr.title':'Scan to open','qr.sub':'Share this portfolio from your phone: yunuslau.github.io','qr.alt':'QR code linking to yunuslau.github.io',
-    'lang.group':'Language','skip':'Skip to content','nav.contactShort':'Contact','status':'Open to new projects','footer.name':'Yunus Lau',
+    'lang.group':'Language','skip':'Skip to content','nav.contactShort':'Contact','footer.name':'Yunus Lau',
     'also.title':'Also built','view':'View details →',
     'eco.title':'How it fits together','eco.sub':'My apps and assistants share one data layer, so a voice note on Telegram can become a task, a diary entry or a finance report.',
     'eco.apps':'Apps','eco.data':'Shared data','eco.ai':'AI assistants','eco.db':'Firestore database','eco.dbsub':'one place for tasks, notes and money','eco.signals':'Signals','eco.bot':'Market analysis on Telegram','eco.dash':'Dashboard for members','eco.trade':'Trading',
@@ -466,7 +464,7 @@ const UI = {
     'skill.n8n':'Otomasi n8n','skill.tg':'Bot Telegram','skill.qa':'QA &amp; Pengujian',
     'contact.title':'Mari bekerja sama','contact.sub':'Punya ide untuk aplikasi atau website? Saya siap membantu mewujudkannya.',
     'qr.title':'Pindai untuk membuka','qr.sub':'Bagikan portfolio ini dari HP Anda: yunuslau.github.io','qr.alt':'Kode QR menuju yunuslau.github.io',
-    'lang.group':'Bahasa','skip':'Langsung ke konten','nav.contactShort':'Kontak','status':'Terbuka untuk proyek baru','footer.name':'Yunus Lau, S.Kom.',
+    'lang.group':'Bahasa','skip':'Langsung ke konten','nav.contactShort':'Kontak','footer.name':'Yunus Lau, S.Kom.',
     'also.title':'Proyek lainnya','view':'Lihat detail →',
     'eco.title':'Cara semuanya terhubung','eco.sub':'Aplikasi dan asisten saya memakai satu lapisan data yang sama, jadi satu voice note di Telegram bisa menjadi tugas, catatan diary, atau laporan keuangan.',
     'eco.apps':'Aplikasi','eco.data':'Data bersama','eco.ai':'Asisten AI','eco.db':'Database Firestore','eco.dbsub':'satu tempat untuk tugas, catatan, dan keuangan','eco.signals':'Sinyal','eco.bot':'Analisis pasar di Telegram','eco.dash':'Dashboard untuk member','eco.trade':'Trading',
