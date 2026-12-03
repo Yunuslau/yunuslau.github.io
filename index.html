@@ -29,7 +29,7 @@
   --ink:#111317;--ink-hover:#2A2D33;--on-ink:#FFFFFF;--muted:#4B5058;--soft:#6B7079;
   --bg:#FFFFFF;--surface:#FFFFFF;--bg2:#FAFAFA;--tile:#F5F5F6;--chip:#F3F4F6;--bar:#EEEFF1;
   --line:#ECECEE;--line2:#E6E7EA;--line-strong:#D9DADE;--line-hover:#C9CBD0;
-  --accent:#1D4ED8;--accent-soft:#DBE4FB;--pill:#FFFFFF;
+  --accent:#1D4ED8;--accent-soft:#DBE4FB;--pill:#FFFFFF;--ok:#15803D;--ok-soft:#DCFCE7;
   --shadow:rgba(17,19,23,.06);--shadow-2:rgba(17,19,23,.08);--scrim:rgba(17,19,23,.45);--hint:rgba(17,19,23,.85);--header-bg:rgba(255,255,255,.92);
   --font-display:"Bricolage Grotesque","Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -39,7 +39,7 @@
   --ink:#ECEEF2;--ink-hover:#D3D7DE;--on-ink:#0E1013;--muted:#B6BBC4;--soft:#9CA2AC;
   --bg:#0E1013;--surface:#16191E;--bg2:#121418;--tile:#1C1F25;--chip:#23272E;--bar:#2B2F37;
   --line:#22262D;--line2:#2A2E36;--line-strong:#3A3F48;--line-hover:#4B515B;
-  --accent:#8AB0FF;--accent-soft:#25407A;--pill:#363B44;
+  --accent:#8AB0FF;--accent-soft:#25407A;--pill:#363B44;--ok:#4ADE80;--ok-soft:#14532D;
   --shadow:rgba(0,0,0,.35);--shadow-2:rgba(0,0,0,.45);--scrim:rgba(0,0,0,.62);--hint:rgba(14,16,19,.9);--header-bg:rgba(14,16,19,.88);
   color-scheme:dark;
 }}
@@ -79,8 +79,8 @@ nav a.btn{padding:11px 18px;font-size:15px;color:var(--on-ink)}
 .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{transition:opacity .18s ease}
 body.swapping main{opacity:.35}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lang-pill,.lang button,main,.card,.browser-shot .hint{transition:none}.card:hover{transform:none}}
-.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:88px;padding-bottom:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lang-pill,.lang button,main,.tile,.eco-node,.toast,.browser-shot .hint{transition:none}.tile:hover,.feature:hover .f-media{transform:none}.f-media{transition:none}}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
 .hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
 h1,h2,h3{font-family:var(--font-display)}
 h1{margin:0;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.04;letter-spacing:-.035em}
@@ -89,8 +89,9 @@ h1{margin:0;font-weight:700;font-size:clamp(38px,5.5vw,60px);line-height:1.04;le
 .hero-photo{flex:1 1 min(280px,100%);min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;margin:0}
 .hero-photo img{width:300px;max-width:100%;height:auto;aspect-ratio:300/380;object-fit:cover;object-position:center top;border-radius:16px;border:1px solid var(--line)}
 .hero-photo figcaption{width:300px;max-width:100%;display:flex;flex-direction:column;gap:2px}
-.id-name{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:-.02em}
-.id-role{font-weight:600;color:var(--accent)}
+.id-status{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:500;color:var(--muted)}
+.id-status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.id-role{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--accent)}
 .id-loc{color:var(--soft);font-size:15px}
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:32px;padding-bottom:32px}
@@ -100,20 +101,60 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 .work{padding-top:96px;padding-bottom:48px}
 .work-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
 .work-head p{margin:10px 0 0;color:var(--soft)}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:8px;cursor:pointer;background:var(--surface);color:var(--muted);border:1px solid var(--line-strong)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
-.card{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:14px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1)}
-.card:has(.card-open:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
-.card-open{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:inherit}
-.card-open:focus-visible{outline:none}
-.card-open::after{content:"";position:absolute;inset:0;border-radius:14px}
-.card:hover{border-color:var(--line-hover);box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px)}
-.thumb{height:170px;background:var(--tile);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px}
-.thumb.web{padding:16px 16px 0;align-items:flex-end}
-.thumb.web img{border-radius:8px 8px 0 0;border:1px solid var(--line2);border-bottom:0;box-shadow:0 2px 10px var(--shadow)}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:18px;cursor:pointer;transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1)}
+.tile:hover{border-color:var(--line-hover);box-shadow:0 10px 28px var(--shadow);transform:translateY(-2px)}
+.tile:has(.open-btn:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.open-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:inherit}
+.open-btn:focus-visible{outline:none}
+.open-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.tile .lift{position:relative;z-index:2}
+/* featured */
+.features-list{display:flex;flex-direction:column}
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:0;border:0;border-radius:22px;background:transparent}
+.feature:hover{border-color:transparent;box-shadow:none;transform:none}
+.feature:hover .f-media{box-shadow:0 12px 32px var(--shadow);transform:translateY(-3px)}
+.feature:hover .f-title{color:var(--accent)}
+.features-list{gap:56px}
+.feature:nth-child(even) .f-media{order:2}
+.f-media{height:360px;background:var(--tile);border:1px solid var(--line2);border-radius:18px;transition:box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1);padding:24px 24px 0;display:flex;gap:14px;justify-content:center;align-items:flex-start;overflow:hidden}
+.f-media img{height:calc(100% + 40px);width:auto;max-width:calc(50% - 7px);object-fit:cover;object-position:top left;border-radius:10px;border:1px solid var(--line2);box-shadow:0 6px 20px var(--shadow);flex-shrink:1}
+.f-body{display:flex;flex-direction:column;gap:14px}
+.f-title{transition:color .2s;margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.f-text{margin:0;color:var(--muted);font-size:17px;line-height:1.6}
+.f-points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.f-points li{display:flex;gap:10px;font-size:15px;color:var(--muted);line-height:1.5;text-wrap:pretty}
+.f-points li::before{content:"";flex:0 0 6px;height:6px;margin-top:8px;border-radius:50%;background:var(--accent)}
+.f-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.f-more{font-weight:600;font-size:15px}
+/* ecosystem */
+.eco{margin-top:56px;padding:32px;border:1px solid var(--line2);border-radius:22px;background:var(--bg2)}
+.eco h3{margin:0;font-size:clamp(22px,2.4vw,26px);font-weight:700;letter-spacing:-.02em}
+.eco>p{margin:8px 0 28px;color:var(--muted);max-width:60ch;line-height:1.6}
+.eco-flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:8px}
+.eco-flow+.eco-flow{margin-top:24px;padding-top:24px;border-top:1px dashed var(--line-strong);grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr)}
+.eco-col{display:flex;flex-direction:column;gap:8px}
+.eco-label{font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.eco-node{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.eco-node:hover{border-color:var(--accent);background:var(--accent-soft)}
+.eco-node b{font-family:var(--font-display);font-size:16px;letter-spacing:-.01em}
+.eco-node span{font-size:13px;color:var(--soft)}
+.eco-hub{display:flex;gap:12px;align-items:flex-start;padding:4px 2px}
+.eco-hub svg{flex:0 0 auto;color:var(--accent);margin-top:2px}
+.eco-hub b{display:block;font-family:var(--font-display);font-size:16px;letter-spacing:-.01em}
+.eco-hub span{display:block;font-size:13px;color:var(--soft);line-height:1.4}
+.eco-arrow{display:flex;justify-content:center;color:var(--soft)}
+/* also built */
+.also{margin-top:56px}
+.also h3{margin:0 0 16px;font-size:clamp(22px,2.4vw,26px);font-weight:700;letter-spacing:-.02em}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.mini{display:flex;gap:16px;align-items:center;padding:12px;border-radius:16px}
+.mini-thumb{flex:0 0 112px;height:84px;border-radius:10px;overflow:hidden;background:var(--tile);border:1px solid var(--line2)}
+.mini-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mini-thumb .mock{width:100%;height:100%;border:0;border-radius:0;padding:10px;gap:5px}
+.mini-thumb .mock b{font-size:11px}
+.mini-body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.mini-title{margin:0;font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.mini-text{margin:0;font-size:14px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mock{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:14px 16px;width:76%;display:flex;flex-direction:column;gap:8px}
 .dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong);display:block}
 .mock b{font-size:16px}
@@ -124,12 +165,13 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 .card-text{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tags span{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--chip);color:var(--muted);font-weight:500}
-.more{margin-top:auto;padding-top:12px;font-weight:600;font-size:14px}
 .about{display:flex;flex-wrap:wrap;gap:48px;padding-top:72px;padding-bottom:72px;border-top:1px solid var(--line)}
 .about>div:first-child{flex:1 1 300px;min-width:0}
 .about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--muted)}
 .about-text p{margin:0;max-width:56ch}
-.skills{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px 28px;padding-top:8px}
+.skill-group h3{margin:0 0 8px;font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{padding:7px 12px;border-radius:6px;border:1px solid var(--line2);font-size:14px;color:var(--ink)}
 .contact,.site-footer{background:var(--bg2)}
 .contact{border-top:1px solid var(--line)}
@@ -140,9 +182,13 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 .qr{flex:0 1 auto;display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:16px 20px 16px 16px}
 .qr img{width:112px;height:112px;display:block;border-radius:6px}
 .qr b{display:block;font-size:15px;margin-bottom:4px}
-.qr span{font-size:14px;color:var(--soft);line-height:1.5;display:block;max-width:180px}
+.qr span{font-size:14px;color:var(--soft);line-height:1.5;display:block;max-width:200px}
+.qr .btn{margin-top:10px;padding:10px 14px;font-size:14px}
 .btn svg{vertical-align:-3px;margin-right:8px}
 .site-footer .wrap{color:var(--soft);font-size:14px;padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:60;max-width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--on-ink);padding:14px 18px;border-radius:12px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px var(--shadow-2);transition:opacity .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.short{display:none}
 /* modal */
 .overlay{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .overlay.open{display:flex}
@@ -163,18 +209,37 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 .d-body{padding:32px;display:flex;flex-direction:column;gap:18px}
 .d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .d-top h3{margin:6px 0 0;font-size:30px;letter-spacing:-.025em;line-height:1.1}
+.d-bar{position:sticky;top:0;z-index:3;height:0;display:flex;justify-content:flex-end}
+.d-bar .close{margin:12px;box-shadow:0 4px 14px var(--shadow-2)}
 .close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .d-body p{margin:0;font-size:16px;line-height:1.65;color:var(--muted);max-width:68ch}
 .features{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.features li{display:flex;gap:10px;font-size:15px;color:var(--muted)}
+.features li{display:flex;gap:10px;font-size:15px;color:var(--muted);text-wrap:pretty}
 .features li::before{content:"—";color:var(--accent);font-weight:700}
-@media (max-width:640px){
-  nav{display:none}
-  .lang-slot{margin-left:auto}
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr;gap:20px}
+  .features-list{gap:44px}
+  .feature:nth-child(even) .f-media{order:0}
+  .f-media{height:280px;padding:18px 18px 0}
+  .eco-flow,.eco-flow+.eco-flow{grid-template-columns:1fr}
+  .eco-arrow svg{transform:rotate(90deg)}
 }
-@media (max-width:380px){.lang-icon{display:none}}
+@media (max-width:640px){
+  nav a:not(.btn){display:none}
+  nav a.btn{padding:10px 14px}
+  .long{display:none}.short{display:inline}
+  .lang-icon{display:none}
+  header .wrap{gap:10px}
+  .eco{padding:20px}
+}
+@media (max-width:360px){
+  .logo{font-size:17px}
+  header .wrap{padding-left:16px;padding-right:16px}
+  .lang button{min-width:40px;padding:0 8px}
+  nav a.btn{padding:10px 12px}
+}
 @media (max-width:600px){
-  .hero{padding-top:48px;padding-bottom:56px}
+  .hero{padding-top:40px;padding-bottom:48px}
   .shots{padding:20px}.shots img{height:300px}
   .preview{padding:16px}.browser-shot .hint{opacity:1}
   .d-body{padding:22px}
@@ -190,7 +255,7 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
     <nav>
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" class="btn btn-dark" data-i18n="nav.contact">Get in touch</a>
+      <a href="#contact" class="btn btn-dark"><span class="long" data-i18n="nav.contact">Get in touch</span><span class="short" data-i18n="nav.contactShort">Contact</span></a>
     </nav>
     <div class="lang-slot">
       <div class="lang" id="lang" role="group" aria-label="Language" data-lang="en">
@@ -217,15 +282,15 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
     </div>
     <figure class="hero-photo">
       <img src="images/yunus.webp" data-i18n-alt="hero.alt" alt="Portrait of Yunus Lau" width="600" height="799" fetchpriority="high">
-      <figcaption><span class="id-name">Yunus Lau</span><span class="id-role">Vibe Coder &amp; AI Builder</span><span class="id-loc">Jakarta, Indonesia</span></figcaption>
+      <figcaption><span class="id-role">Vibe Coder &amp; AI Builder</span><span class="id-loc">Jakarta, Indonesia</span><span class="id-status"><i aria-hidden="true"></i><span data-i18n="status">Open to new projects</span></span></figcaption>
     </figure>
   </section>
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><b id="count">11</b><span data-i18n="stat.projects">Projects built</span></div>
-      <div class="stat"><b data-i18n="stat.since">Since 2018</b><span data-i18n="stat.it">Working in IT professionally</span></div>
-      <div class="stat"><b data-i18n="stat.what">Web · Apps · AI</b><span data-i18n="stat.build">What I build</span></div>
+      <div class="stat"><b id="nDemos">8</b><span data-i18n="stat.demos">Live demos you can open and try</span></div>
+      <div class="stat"><b id="nAI">4</b><span data-i18n="stat.ai">AI assistants and bots built</span></div>
+      <div class="stat"><b>2018</b><span data-i18n="stat.since">In IT since: QA, deployment and support</span></div>
     </div>
   </div>
 
@@ -233,11 +298,15 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
     <div class="work-head">
       <div>
         <h2 data-i18n="work.title">Selected work</h2>
-        <p data-i18n="work.sub">Click a project for details and a live demo.</p>
+        <p data-i18n="work.sub">Click any project for details, screenshots and demos.</p>
       </div>
-      <div class="filters" id="filters"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="features-list" id="featured"></div>
+    <section class="eco" aria-labelledby="eco-title" id="eco"></section>
+    <section class="also" aria-labelledby="also-title">
+      <h3 id="also-title" data-i18n="also.title">Also built</h3>
+      <div class="mini-grid" id="minis"></div>
+    </section>
   </section>
 
   <section id="about" class="wrap about">
@@ -245,8 +314,11 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
     <div class="about-text">
       <p data-i18n="about.p1">Since 2018 I’ve worked in deployment, QA and IT support: testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.</p>
       <p data-i18n="about.p2">Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly, whether it’s an e-commerce site, a trading dashboard, a productivity app or an AI agent. And I test everything as carefully as I did in QA.</p>
-      <div class="skills">
-        <span>HTML &amp; JavaScript</span><span>React + Tailwind</span><span>Python</span><span>Vibe Coding</span><span data-i18n="skill.n8n">n8n Automation</span><span>Hermes Agent</span><span data-i18n="skill.tg">Telegram Bots</span><span data-i18n="skill.qa">QA &amp; Testing</span><span>Claude Code</span><span>Google AI Studio</span><span>ChatGPT</span><span>Gemini AI</span>
+      <div class="skill-groups">
+        <div class="skill-group"><h3 data-i18n="sk.build">Build</h3><div class="skills"><span>HTML &amp; JavaScript</span><span>React + Tailwind</span><span>Python</span><span>Vibe Coding</span></div></div>
+        <div class="skill-group"><h3 data-i18n="sk.auto">Automate</h3><div class="skills"><span data-i18n="skill.n8n">n8n Automation</span><span data-i18n="skill.tg">Telegram Bots</span><span>Hermes Agent</span></div></div>
+        <div class="skill-group"><h3 data-i18n="sk.ai">AI tools</h3><div class="skills"><span>Claude Code</span><span>Google AI Studio</span><span>ChatGPT</span><span>Gemini AI</span></div></div>
+        <div class="skill-group"><h3 data-i18n="sk.test">Test</h3><div class="skills"><span data-i18n="skill.qa">QA &amp; Testing</span></div></div>
       </div>
     </div>
   </section>
@@ -262,12 +334,11 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
         <div class="row">
           <a href="mailto:yunuslau@gmail.com" class="btn btn-dark">yunuslau@gmail.com</a>
           <a href="https://wa.me/6283890844979" target="_blank" rel="noopener" class="btn btn-light">WhatsApp · +62 838 9084 4979</a>
-          <a href="yunus-lau.vcf" class="btn btn-light"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="save">Save contact</span></a>
         </div>
       </div>
       <div class="qr">
         <img src="images/qr.png" data-i18n-alt="qr.alt" alt="QR code linking to yunuslau.github.io" width="112" height="112">
-        <div><b data-i18n="qr.title">Scan to open</b><span data-i18n="qr.sub">Share this portfolio from your phone: yunuslau.github.io</span></div>
+        <div><b data-i18n="qr.title">Scan to open</b><span data-i18n="qr.sub">Share this portfolio from your phone: yunuslau.github.io</span><a href="yunus-lau.vcf" class="btn btn-light"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="save">Save contact</span></a></div>
       </div>
     </div>
   </div>
@@ -275,8 +346,10 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">© <span id="year">2026</span> Yunus Lau, S.Kom. · Jakarta</div>
+  <div class="wrap">© <span id="year">2026</span> <span data-i18n="footer.name">Yunus Lau</span> · Jakarta</div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="overlay" aria-hidden="true">
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="d-title" id="dialog"></div>
@@ -293,7 +366,7 @@ const P = [
     long:'A corporate website for Prospera Group, a Jakarta-based organisation in the financial services industry focused on building people and creating opportunities. The site presents the company’s philosophy, five areas of expertise and mission in an elegant, premium style, with clear calls to start a conversation and a partner login.',
     features:['Hero with brand tagline: “Building People. Creating Opportunities.”','Four pillars: Trust, Growth, Partnership and Opportunity','Five expertise areas, from business development to training and mentorship','About, mission and contact sections with a partner login'], tags:['Website','Company Profile','Financial Services'] },
   { id:'connect', thumb:'web-connect.webp', cat:'Apps', name:'Connect Market', demo:'https://connect-markets.vercel.app/', label:'Open live demo',
-    short:'Gold (XAUUSD) trading dashboard that shows live signals, key levels and a verified track record.',
+    short:'Members-only gold trading dashboard with live signals and the full track record of past results.',
     long:'A members-only trading dashboard for Prospera Group, powered by my XAUUSD Telegram bot. Traders log in to see the current signal status, the full trade setup and the market structure behind it, then check how past signals actually performed — win rate by month, wins and losses, and the last 50 signals.',
     features:['Live signal status with entry zone, stop loss and two take-profit targets','H1/H4 bias, premium/discount zones, order blocks and fair value gaps','Interactive XAUUSD trend chart','Track record: win rate by month and recent signal results','Login-protected access for members'], tags:['React','Trading','XAUUSD','Dashboard'] },
   { id:'vault', thumb:'web-vault.webp', cat:'Apps', name:'Secure Vault', demo:'https://secure-vault-six-gold.vercel.app/', label:'Open live demo',
@@ -317,7 +390,7 @@ const P = [
     long:'A mobile-first laundry service app. Customers book a pickup from their address, follow every step of their order in real time, and see clear prices up front — plus AI-powered tips on how to care for their fabrics.',
     features:['Pickup and delivery to the customer’s address','Real-time laundry status tracking','Transparent, upfront pricing','AI fabric-care tips','Customer accounts with sign-up and login'], tags:['Mobile App','Service','Supabase','AI'] },
   { id:'xau', cat:'AI & Automation', name:'XAUUSD Telegram Bot', label:'',
-    short:'Telegram bot that analyses gold (XAUUSD) on the 15-minute chart and sends complete trade setups.',
+    short:'Telegram bot that watches the gold market, sends ready-to-trade setups and tracks the result of every signal.',
     long:'A trading assistant for gold scalping. It reads market bias and structure, scores buy and sell conditions, then sends a full trade setup to Telegram. It follows each trade, alerts when to manage the position, and reports the final result automatically.',
     features:['Market bias, structure and zones (H1 & M15)','Buy/sell score with entry zone, stop loss and take profit','Position management alerts and upcoming news warnings','Automatic trade result tracking'],
     tags:['Python','Telegram Bot','Trading','XAUUSD'],
@@ -344,9 +417,12 @@ const P = [
 
 const SHOT_SIZE = {'hermes-1.webp':[463,840],'hermes-2.webp':[451,840],'hermes-3.webp':[447,840],'owl-1.webp':[709,840],'owl-2.webp':[589,840],'owl-3.webp':[884,796],'owl-4.webp':[749,840],'owl-5.webp':[442,840],'wilma-1.webp':[388,840],'wilma-3.webp':[388,840],'wilma-chat-en.webp':[444,840],'wilma-chat-id.webp':[444,840],'xau-1.webp':[449,840],'xau-2.webp':[443,840],'xau-3.webp':[441,840]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid = document.getElementById('grid'), filters = document.getElementById('filters');
+const featuredEl = document.getElementById('featured'), minisEl = document.getElementById('minis'), ecoEl = document.getElementById('eco');
+const FEATURED = ['wilma','xau','owl'];
+const WA = '6283890844979';
+const TAG_ID = {'Personal App':'Aplikasi Pribadi','Finance':'Keuangan','Security':'Keamanan','Documents':'Dokumen','Productivity':'Produktivitas','Journaling':'Jurnal','Service':'Layanan','Mobile App':'Aplikasi Mobile','Company Profile':'Profil Perusahaan','Financial Services':'Jasa Keuangan','Real Estate':'Properti','Automation':'Otomasi','Voice':'Suara','AI Agent':'Agen AI','Voice AI':'AI Suara','Payments':'Pembayaran'};
 const overlay = document.getElementById('overlay'), dialog = document.getElementById('dialog');
-let current = 'All', lastFocus = null, openId = null;
+let lastFocus = null, openId = null;
 
 /* ---------- i18n ---------- */
 const UI = {
@@ -356,17 +432,24 @@ const UI = {
     'hero.title':'I build web apps and AI assistants that just&nbsp;work.',
     'hero.lead':'From e-commerce platforms and trading dashboards to Telegram bots that run your day, I turn ideas into working products. My background in QA and IT support means I test like a user and build for the long run.',
     'hero.cta':'View my work','save':'Save contact','hero.alt':'Portrait of Yunus Lau',
-    'stat.projects':'Projects built','stat.since':'Since 2018','stat.it':'Working in IT professionally','stat.what':'Web · Apps · AI','stat.build':'What I build',
-    'work.title':'Selected work','work.sub':'Click a project for details and a live demo.',
+    'stat.demos':'Live demos you can open and try','stat.ai':'AI assistants and bots built','stat.since':'In IT since: QA, deployment and support',
+    'work.title':'Selected work','work.sub':'Click any project for details, screenshots and demos.',
     'about.title':'From keeping systems running to building my own.',
     'about.p1':'Since 2018 I’ve worked in deployment, QA and IT support: testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.',
     'about.p2':'Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly, whether it’s an e-commerce site, a trading dashboard, a productivity app or an AI agent. And I test everything as carefully as I did in QA.',
     'skill.n8n':'n8n Automation','skill.tg':'Telegram Bots','skill.qa':'QA &amp; Testing',
     'contact.title':'Let’s work together','contact.sub':'Have an idea for an app or website? I’d be glad to help bring it to life.',
     'qr.title':'Scan to open','qr.sub':'Share this portfolio from your phone: yunuslau.github.io','qr.alt':'QR code linking to yunuslau.github.io',
-    'lang.group':'Language','skip':'Skip to content',
+    'lang.group':'Language','skip':'Skip to content','nav.contactShort':'Contact','status':'Open to new projects','footer.name':'Yunus Lau',
+    'also.title':'Also built','view':'View details →',
+    'eco.title':'How it fits together','eco.sub':'My apps and assistants share one data layer, so a voice note on Telegram can become a task, a diary entry or a finance report.',
+    'eco.apps':'Apps','eco.data':'Shared data','eco.ai':'AI assistants','eco.db':'Firestore database','eco.dbsub':'one place for tasks, notes and money','eco.signals':'Signals','eco.bot':'Market analysis on Telegram','eco.dash':'Dashboard for members','eco.trade':'Trading',
+    'sub.diary':'Daily journal','sub.cakep':'Finance + receipt AI','sub.todo':'Tasks','sub.owl':'n8n · Telegram · voice notes','sub.hermes':'AI agent on Telegram','sub.wilma':'Voice assistant in the browser',
+    'sk.build':'Build','sk.auto':'Automate','sk.ai':'AI tools','sk.test':'Test',
+    'cta.similar':'Want one like this? Chat on WhatsApp','cta.msg':'Hi Yunus, I saw {name} on your portfolio and I’d like something similar.',
+    'toast.vcf':'Contact file downloaded. Open it to save Yunus to your contacts.',
     'f.All':'All','f.Websites':'Websites','f.Apps':'Apps','f.AI & Automation':'AI & Automation',
-    'more':'View project →','features':'Key features','close':'Close','shot':'Screenshot of',
+    'features':'Key features','close':'Close','shot':'Screenshot of',
     'l.demo':'Open live demo','l.site':'Open website'
   },
   id: {
@@ -375,17 +458,24 @@ const UI = {
     'hero.title':'Saya membangun aplikasi web dan asisten AI yang <span style="white-space:nowrap">benar-benar</span> berfungsi.',
     'hero.lead':'Dari platform e-commerce dan dashboard trading hingga bot Telegram yang membantu aktivitas harian, saya mewujudkan ide menjadi produk yang siap dipakai. Latar belakang di QA dan IT support membuat saya menguji seperti pengguna dan membangun untuk jangka panjang.',
     'hero.cta':'Lihat karya saya','save':'Simpan kontak','hero.alt':'Foto Yunus Lau',
-    'stat.projects':'Proyek dibuat','stat.since':'Sejak 2018','stat.it':'Berkarier profesional di bidang IT','stat.what':'Web · Aplikasi · AI','stat.build':'Yang saya buat',
-    'work.title':'Karya pilihan','work.sub':'Klik proyek untuk melihat detail dan demo langsung.',
+    'stat.demos':'Demo live yang bisa langsung dicoba','stat.ai':'Asisten AI dan bot yang dibuat','stat.since':'Di bidang IT sejak: QA, deployment, dan support',
+    'work.title':'Karya pilihan','work.sub':'Klik proyek mana pun untuk melihat detail, screenshot, dan demo.',
     'about.title':'Dari menjaga sistem tetap berjalan hingga membangun produk sendiri.',
     'about.p1':'Sejak 2018 saya bekerja di bidang deployment, QA, dan IT support: menguji aplikasi, memperbaiki yang bermasalah, dan melatih para penggunanya. Bertahun-tahun di sisi itu mengajarkan saya apa yang paling penting: software harus sederhana, andal, dan mudah dipelajari.',
     'about.p2':'Kini saya membawa pola pikir itu ke dalam membangun. Bersama Claude Code sebagai partner coding AI, saya bisa mewujudkan ide menjadi produk dengan cepat, baik situs e-commerce, dashboard trading, aplikasi produktivitas, maupun agen AI. Setiap hasilnya saya uji secermat saat saya bekerja di QA.',
     'skill.n8n':'Otomasi n8n','skill.tg':'Bot Telegram','skill.qa':'QA &amp; Pengujian',
     'contact.title':'Mari bekerja sama','contact.sub':'Punya ide untuk aplikasi atau website? Saya siap membantu mewujudkannya.',
     'qr.title':'Pindai untuk membuka','qr.sub':'Bagikan portfolio ini dari HP Anda: yunuslau.github.io','qr.alt':'Kode QR menuju yunuslau.github.io',
-    'lang.group':'Bahasa','skip':'Langsung ke konten',
+    'lang.group':'Bahasa','skip':'Langsung ke konten','nav.contactShort':'Kontak','status':'Terbuka untuk proyek baru','footer.name':'Yunus Lau, S.Kom.',
+    'also.title':'Proyek lainnya','view':'Lihat detail →',
+    'eco.title':'Cara semuanya terhubung','eco.sub':'Aplikasi dan asisten saya memakai satu lapisan data yang sama, jadi satu voice note di Telegram bisa menjadi tugas, catatan diary, atau laporan keuangan.',
+    'eco.apps':'Aplikasi','eco.data':'Data bersama','eco.ai':'Asisten AI','eco.db':'Database Firestore','eco.dbsub':'satu tempat untuk tugas, catatan, dan keuangan','eco.signals':'Sinyal','eco.bot':'Analisis pasar di Telegram','eco.dash':'Dashboard untuk member','eco.trade':'Trading',
+    'sub.diary':'Jurnal harian','sub.cakep':'Keuangan + AI struk','sub.todo':'Tugas','sub.owl':'n8n · Telegram · voice note','sub.hermes':'Agen AI di Telegram','sub.wilma':'Asisten suara di browser',
+    'sk.build':'Membangun','sk.auto':'Otomasi','sk.ai':'Alat AI','sk.test':'Pengujian',
+    'cta.similar':'Mau dibuatkan yang seperti ini? Chat WhatsApp','cta.msg':'Halo Yunus, saya melihat {name} di portfolio Anda dan tertarik dibuatkan yang serupa.',
+    'toast.vcf':'File kontak sudah diunduh. Buka file itu untuk menyimpan kontak Yunus.',
     'f.All':'Semua','f.Websites':'Website','f.Apps':'Aplikasi','f.AI & Automation':'AI & Otomasi',
-    'more':'Lihat proyek →','features':'Fitur utama','close':'Tutup','shot':'Tangkapan layar',
+    'features':'Fitur utama','close':'Tutup','shot':'Tangkapan layar',
     'l.demo':'Buka demo langsung','l.site':'Buka website'
   }
 };
@@ -397,7 +487,7 @@ const P_ID = {
   prospera:{ short:'Website perusahaan untuk organisasi pengembangan bisnis dan kepemimpinan di bidang jasa keuangan, berbasis di Jakarta.',
     long:'Website korporat untuk Prospera Group, organisasi di industri jasa keuangan yang berbasis di Jakarta dengan fokus membangun SDM dan menciptakan peluang. Situs ini menampilkan filosofi perusahaan, lima bidang keahlian, dan misinya dengan gaya elegan dan premium, dilengkapi ajakan untuk memulai percakapan serta partner login.',
     features:['Hero dengan tagline brand: “Building People. Creating Opportunities.”','Empat pilar: Trust, Growth, Partnership, dan Opportunity','Lima bidang keahlian, dari pengembangan bisnis hingga pelatihan dan mentoring','Bagian tentang, misi, dan kontak, dengan partner login'] },
-  connect:{ short:'Dashboard trading emas (XAUUSD) yang menampilkan sinyal live, level penting, dan track record terverifikasi.',
+  connect:{ short:'Dashboard trading emas khusus member dengan sinyal live dan rekam jejak lengkap hasil sinyal sebelumnya.',
     long:'Dashboard trading khusus member untuk Prospera Group, ditenagai bot Telegram XAUUSD buatan saya. Trader login untuk melihat status sinyal saat ini, setup trading lengkap beserta struktur pasar di baliknya, lalu memeriksa performa sinyal sebelumnya — win rate per bulan, jumlah menang dan kalah, serta 50 sinyal terakhir.',
     features:['Status sinyal live dengan zona entry, stop loss, dan dua target take profit','Bias H1/H4, zona premium/discount, order block, dan fair value gap','Chart tren XAUUSD interaktif','Track record: win rate per bulan dan hasil sinyal terbaru','Akses khusus member dengan login'] },
   vault:{ short:'Tempat aman untuk menyimpan dokumen pribadi seperti KTP dan SIM.',
@@ -415,7 +505,7 @@ const P_ID = {
   loundri:{ short:'Aplikasi laundry antar-jemput dengan pelacakan status real-time dan harga transparan.',
     long:'Aplikasi layanan laundry yang dirancang untuk HP. Pelanggan memesan penjemputan dari alamat mereka, memantau setiap tahap pesanan secara real-time, dan melihat harga yang jelas sejak awal — dilengkapi tips perawatan kain dari AI.',
     features:['Antar-jemput ke alamat pelanggan','Pantau status cucian secara real-time','Harga transparan sejak awal','Tips perawatan kain dari AI','Akun pelanggan dengan daftar dan masuk'] },
-  xau:{ short:'Bot Telegram yang menganalisis emas (XAUUSD) di chart 15 menit dan mengirim setup trading lengkap.',
+  xau:{ short:'Bot Telegram yang memantau pasar emas, mengirim setup trading siap pakai, dan mencatat hasil setiap sinyal.',
     long:'Asisten trading untuk scalping emas. Bot membaca bias dan struktur pasar, memberi skor kondisi buy dan sell, lalu mengirim setup trading lengkap ke Telegram. Bot juga memantau setiap trade, memberi peringatan kapan posisi perlu dikelola, dan melaporkan hasil akhirnya secara otomatis.',
     features:['Bias pasar, struktur, dan zona (H1 & M15)','Skor buy/sell dengan zona entry, stop loss, dan take profit','Peringatan manajemen posisi dan berita penting yang akan datang','Pencatatan hasil trade otomatis'],
     shots:['Sinyal XAUUSD dengan ringkasan pasar dan setup trading','Peringatan manajemen posisi dan level penting','Laporan hasil trade otomatis'] },
@@ -438,6 +528,8 @@ const t = k => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
 const tp = (p, field) => (lang === 'id' && P_ID[p.id] && P_ID[p.id][field]) || p[field];
 const shotAlt = (p, i) => (lang === 'id' && P_ID[p.id] && P_ID[p.id].shots && P_ID[p.id].shots[i]) || p.shots[i][1];
 const labelOf = p => p.label === 'Open website' ? t('l.site') : t('l.demo');
+const tagT = x => (lang === 'id' && TAG_ID[x]) || x;
+const tagsHtml = p => p.tags.map(x => `<span>${esc(tagT(x))}</span>`).join('');
 
 function applyStatic(){
   document.documentElement.lang = lang;
@@ -452,7 +544,7 @@ function setLang(next, opts = {}){
   if (!UI[next]) next = 'en';
   const changed = next !== lang; lang = next;
   const render = () => {
-    applyStatic(); renderFilters(); renderGrid();
+    applyStatic(); renderWork();
     if (overlay.classList.contains('open') && openId) openProject(openId, true);
   };
   if (changed && opts.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -469,54 +561,79 @@ document.getElementById('lang').addEventListener('click', e => {
 });
 
 
-function thumb(p){
-  if (p.thumb) return `<div class="thumb web"><img src="images/${p.thumb}" alt="" loading="lazy" width="960" height="600"></div>`;
-  if (p.shots) return `<div class="thumb"><img src="images/${p.shots[0][0].replace('.webp','-card.webp')}" alt="" loading="lazy" width="680" height="408"></div>`;
-  return `<div class="thumb">${mock(p)}</div>`;
-}
 function mock(p){
   return `<div class="mock"><div class="dots"><i></i><i></i><i></i></div><b>${esc(p.name)}</b><div class="bar" style="width:88%"></div><div class="bar" style="width:58%"></div></div>`;
 }
-function renderFilters(){
-  filters.innerHTML = ['All','Websites','Apps','AI & Automation'].map(l =>
-    `<button type="button" data-f="${esc(l)}" aria-pressed="${l===current}">${esc(t('f.'+l))}</button>`).join('');
+function miniThumb(p){
+  if (p.thumb) return `<img src="images/${p.thumb}" alt="" loading="lazy" width="960" height="600">`;
+  if (p.shots) return `<img src="images/${p.shots[0][0].replace('.webp','-card.webp')}" alt="" loading="lazy" width="680" height="408">`;
+  return mock(p);
 }
-function renderGrid(){
-  grid.innerHTML = P.filter(p => current==='All' || p.cat===current).map(p => `
-    <article class="card" data-id="${p.id}">
-      ${thumb(p)}
-      <div class="card-body">
+const ARROW = '<span class="eco-arrow" aria-hidden="true"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h22M18 2l6 6-6 6"/></svg></span>';
+const node = (id, name) => `<button type="button" class="eco-node" data-open="${id}"><b>${esc(name)}</b><span>${esc(t('sub.'+id))}</span></button>`;
+function renderWork(){
+  featuredEl.innerHTML = FEATURED.map(id => P.find(p => p.id === id)).map(p => `
+    <article class="feature tile" data-id="${p.id}">
+      <div class="f-media">${p.shots.slice(0,2).map((sh,i) => { const d = SHOT_SIZE[sh[0]] || [450,840]; return `<img src="images/${sh[0]}" alt="${esc(shotAlt(p,i))}" loading="lazy" width="${d[0]}" height="${d[1]}">`; }).join('')}</div>
+      <div class="f-body">
         <div class="cat">${esc(t('f.'+p.cat))}</div>
-        <h3 class="card-title"><button type="button" class="card-open">${esc(p.name)}</button></h3>
-        <p class="card-text">${esc(tp(p,'short'))}</p>
-        <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-        <div class="more" aria-hidden="true">${esc(t('more'))}</div>
+        <h3 class="f-title"><button type="button" class="open-btn">${esc(p.name)}</button></h3>
+        <p class="f-text">${esc(tp(p,'short'))}</p>
+        <ul class="f-points">${tp(p,'features').slice(0,3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="tags">${tagsHtml(p)}</div>
+        <div class="f-foot"><span class="f-more" aria-hidden="true">${esc(t('view'))}</span></div>
+      </div>
+    </article>`).join('');
+  ecoEl.innerHTML = `
+    <h3 id="eco-title">${esc(t('eco.title'))}</h3>
+    <p>${esc(t('eco.sub'))}</p>
+    <div class="eco-flow">
+      <div class="eco-col"><span class="eco-label">${esc(t('eco.apps'))}</span>${node('diary','Diary')}${node('cakep','CaKep')}${node('todo','To-Do List')}</div>
+      ${ARROW}
+      <div class="eco-col"><span class="eco-label">${esc(t('eco.data'))}</span><div class="eco-hub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><div><b>${esc(t('eco.db'))}</b><span>${esc(t('eco.dbsub'))}</span></div></div></div>
+      ${ARROW}
+      <div class="eco-col"><span class="eco-label">${esc(t('eco.ai'))}</span>${node('owl','Owl')}${node('hermes','Hermes')}${node('wilma','Wilma')}</div>
+    </div>
+    <div class="eco-flow">
+      <div class="eco-col"><span class="eco-label">${esc(t('eco.signals'))}</span><button type="button" class="eco-node" data-open="xau"><b>XAUUSD Bot</b><span>${esc(t('eco.bot'))}</span></button></div>
+      ${ARROW}
+      <div class="eco-col"><span class="eco-label">${esc(t('eco.trade'))}</span><button type="button" class="eco-node" data-open="connect"><b>Connect Market</b><span>${esc(t('eco.dash'))}</span></button></div>
+      <span></span><span></span>
+    </div>`;
+  minisEl.innerHTML = P.filter(p => !FEATURED.includes(p.id)).map(p => `
+    <article class="mini tile" data-id="${p.id}">
+      <div class="mini-thumb">${miniThumb(p)}</div>
+      <div class="mini-body">
+        <div class="cat">${esc(t('f.'+p.cat))}</div>
+        <h4 class="mini-title"><button type="button" class="open-btn">${esc(p.name)}</button></h4>
+        <p class="mini-text">${esc(tp(p,'short'))}</p>
       </div>
     </article>`).join('');
 }
 const backdrop = () => [document.querySelector('header'), document.querySelector('main'), document.querySelector('.site-footer'), document.querySelector('.skip')];
-function openProject(id, rerender, opener){
+function openProject(id, rerender, opener, fromHistory){
   const p = P.find(x => x.id===id); if(!p) return;
   if (!rerender) lastFocus = opener || document.activeElement;
+  if (!rerender && !fromHistory) { try { history.pushState({project:id}, '', '#project-' + id); } catch(e) {} }
   openId = id;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(t('cta.msg').replace('{name}', p.name))}`;
   const media = p.shots
     ? `<div class="shots">${p.shots.map((s,i)=>{ const d = SHOT_SIZE[s[0]] || [450,840]; return `<img src="images/${s[0]}" alt="${esc(shotAlt(p,i))}" width="${d[0]}" height="${d[1]}">`; }).join('')}</div>`
     : `<div class="preview"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(p.demo.replace(/^https?:\/\//,''))}</span></div>${p.thumb
         ? `<a class="browser-shot" href="${esc(p.demo)}" target="_blank" rel="noopener"><img src="images/${p.thumb}" alt="${esc(t('shot'))} ${esc(p.name)}" width="960" height="600"><span class="hint">${esc(labelOf(p))} ↗</span></a>`
         : `<div class="browser-empty">${mock(p)}</div>`}</div></div>`;
-  dialog.innerHTML = `${media}
+  dialog.innerHTML = `<div class="d-bar"><button type="button" class="close" aria-label="${esc(t('close'))}" data-close>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button></div>${media}
     <div class="d-body">
       <div class="d-top">
         <div><div class="cat">${esc(t('f.'+p.cat))}</div><h3 id="d-title">${esc(p.name)}</h3></div>
-        <button type="button" class="close" aria-label="${esc(t('close'))}" data-close>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
       </div>
       <p>${esc(tp(p,'long'))}</p>
       <div><div style="font-weight:600;font-size:15px;margin-bottom:8px">${esc(t('features'))}</div>
         <ul class="features">${tp(p,'features').map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
-      <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      ${p.demo ? `<div class="row"><a class="btn btn-dark" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(labelOf(p))} ↗</a></div>` : ''}
+      <div class="tags">${tagsHtml(p)}</div>
+      <div class="row">${p.demo ? `<a class="btn btn-dark" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(labelOf(p))} ↗</a>` : ''}<a class="btn ${p.demo ? 'btn-light' : 'btn-dark'}" href="${wa}" target="_blank" rel="noopener">${esc(t('cta.similar'))}</a></div>
     </div>`;
   overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
   backdrop().forEach(el => { if (el) el.inert = true; });
@@ -524,13 +641,32 @@ function openProject(id, rerender, opener){
   if (!rerender) dialog.querySelector('[data-close]').focus();
 }
 function closeProject(){
+  if (history.state && history.state.project) { history.back(); return; }
+  hideProject();
+  if (location.hash.startsWith('#project-')) { try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {} }
+}
+function hideProject(){
+  if (!overlay.classList.contains('open')) return;
   overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
   backdrop().forEach(el => { if (el) el.inert = false; });
   document.body.style.overflow = ''; dialog.innerHTML = ''; openId = null;
   if (lastFocus) lastFocus.focus();
 }
-filters.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; current = b.dataset.f; renderFilters(); renderGrid(); });
-grid.addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id, false, c.querySelector('.card-open')); });
+document.getElementById('work').addEventListener('click', e => {
+  const n = e.target.closest('[data-open]'); if (n) { openProject(n.dataset.open, false, n); return; }
+  const c = e.target.closest('.tile[data-id]'); if (c) openProject(c.dataset.id, false, c.querySelector('.open-btn'));
+});
+window.addEventListener('popstate', () => {
+  const m = location.hash.match(/^#project-(.+)$/);
+  if (m && P.find(p => p.id === m[1])) openProject(m[1], overlay.classList.contains('open'), null, true);
+  else hideProject();
+});
+const toast = document.getElementById('toast'); let toastTimer;
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href$=".vcf"]')) return;
+  toast.textContent = t('toast.vcf'); toast.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+});
 overlay.addEventListener('click', e => { if (e.target===overlay || e.target.closest('[data-close]')) closeProject(); });
 document.addEventListener('keydown', e => {
   if (!overlay.classList.contains('open')) return;
@@ -543,12 +679,15 @@ document.addEventListener('keydown', e => {
   else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
-document.getElementById('count').textContent = P.length;
+document.getElementById('nDemos').textContent = P.filter(p => p.demo).length;
+document.getElementById('nAI').textContent = P.filter(p => p.cat === 'AI & Automation').length;
 document.getElementById('year').textContent = new Date().getFullYear();
 (function initLang(){
   let pick = 'en';
   try { const q = new URLSearchParams(location.search).get('lang'); if (q && UI[q]) pick = q; else { const sv = localStorage.getItem('lang'); if (sv && UI[sv]) pick = sv; } } catch(e) {}
   setLang(pick);
+  const m = location.hash.match(/^#project-(.+)$/);
+  if (m && P.find(p => p.id === m[1])) openProject(m[1], false, null, true);
 })();
 </script>
 </body>
