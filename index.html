@@ -176,10 +176,12 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
 .about>div:first-child{flex:1 1 300px;min-width:0}
 .about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:var(--muted)}
 .about-text p{margin:0;max-width:56ch}
-.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px 28px;padding-top:8px}
-.skill-group h3{margin:0 0 8px;font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{padding:7px 12px;border-radius:6px;border:1px solid var(--line2);font-size:14px;color:var(--ink)}
+.skill-groups{display:flex;flex-direction:column;gap:18px;padding-top:12px}
+.skill-group{display:grid;grid-template-columns:150px 1fr;gap:8px 20px;align-items:start}
+.skill-group h3{margin:0;padding-top:7px;font-family:var(--font-body);font-size:13px;font-weight:600;line-height:1.35;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills span{padding:6px 11px;border-radius:6px;background:var(--chip);font-size:14px;font-weight:500;color:var(--ink)}
+@media (max-width:560px){.skill-group{grid-template-columns:1fr}.skill-group h3{padding-top:0}}
 .contact,.site-footer{background:var(--bg2)}
 .contact{border-top:1px solid var(--line)}
 .contact .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px}
@@ -331,10 +333,10 @@ section h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacin
       <p data-i18n="about.p1">I started in IT support in 2001, and since 2018 I’ve worked in deployment and QA: testing applications, fixing what breaks and training the people who use them. Years on that side of software taught me what really matters: things should be simple, dependable and easy to learn.</p>
       <p data-i18n="about.p2">Today I bring that mindset to building. Working with Claude Code as my AI coding partner, I move from idea to working product quickly, whether it’s an e-commerce site, a trading dashboard, a productivity app or an AI agent. And I test everything as carefully as I did in QA.</p>
       <div class="skill-groups">
+        <div class="skill-group"><h3 data-i18n="sk.test">Quality &amp; Support</h3><div class="skills"><span data-i18n="skill.qa">QA &amp; Testing</span><span data-i18n="skill.bug">Bug Reporting</span><span data-i18n="skill.xdev">Cross-device Testing</span><span>Deployment</span><span>IT Support</span></div></div>
         <div class="skill-group"><h3 data-i18n="sk.build">Build</h3><div class="skills"><span>HTML &amp; JavaScript</span><span>React + Tailwind</span><span>Python</span><span>Vibe Coding</span></div></div>
         <div class="skill-group"><h3 data-i18n="sk.auto">Automate</h3><div class="skills"><span data-i18n="skill.n8n">n8n Automation</span><span data-i18n="skill.tg">Telegram Bots</span><span>Hermes Agent</span></div></div>
         <div class="skill-group"><h3 data-i18n="sk.ai">AI tools</h3><div class="skills"><span>Claude Code</span><span>Google AI Studio</span><span>ChatGPT</span><span>Gemini AI</span></div></div>
-        <div class="skill-group"><h3 data-i18n="sk.test">Quality &amp; Support</h3><div class="skills"><span data-i18n="skill.qa">QA &amp; Testing</span><span data-i18n="skill.bug">Bug Reporting</span><span data-i18n="skill.xdev">Cross-device Testing</span><span>Deployment</span><span>IT Support</span></div></div>
         <div class="skill-group"><h3 data-i18n="sk.plat">Platforms</h3><div class="skills"><span>Firebase</span><span>Supabase</span><span>Vercel</span><span>GitHub</span></div></div>
       </div>
     </div>
@@ -569,6 +571,8 @@ function applyStatic(){
   document.documentElement.lang = lang;
   document.title = t('meta.title');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  const sg = document.querySelector('.skill-groups');
+  if (sg) [...sg.children].sort((a, b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent)).forEach(g => sg.appendChild(g));
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   const box = document.getElementById('lang');
   box.dataset.lang = lang; box.setAttribute('aria-label', t('lang.group'));

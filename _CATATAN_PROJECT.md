@@ -28,7 +28,7 @@ Aturan edit aman: jangan hapus tanda kutip `'`, koma, atau kurung; tulis `’` (
 1. **Hero** — judul "I build web apps and AI assistants that just work.", tombol View my work & Save contact, **kartu chat Wilma** (percakapan asli) di bawah tombol, foto + keterangan *Vibe Coder & AI Builder · Jakarta, Indonesia*.
 2. **Statistik** — 8 demo live · 5 aplikasi AI/asisten/bot · **12+ tahun di IT** (tech support sejak 2001, deployment & QA sejak 2018 — sesuai resume).
 3. **Selected work** — 3 proyek unggulan (Wilma, XAUUSD Bot, Owl) → diagram "How it fits together" (Diary/CaKep/To-Do → Firestore → Owl/Hermes/Wilma; XAUUSD → Connect Market) → "More websites and apps".
-4. **About** — cerita dari IT support ke membangun produk; grup skill: Build · Automate · AI Tools · **Quality & Support** · **Platforms**.
+4. **About** — cerita dari IT support ke membangun produk; grup skill (diurutkan abjad otomatis per bahasa, judul grup biru, chip abu-abu): AI tools · Automate · Build · Platforms · Quality & Support.
 5. **Kontak** — email, WhatsApp, kartu QR + Save contact.
 
 ## Daftar proyek & screenshot
