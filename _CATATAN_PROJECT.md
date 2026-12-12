@@ -73,6 +73,8 @@ Aturan edit aman: jangan hapus tanda kutip `'`, koma, atau kurung; tulis `’` (
 - **19 Nov – 8 Des 2026** — PR #1–#31: screenshot asli semua proyek, preview link & favicon, vCard + QR, pilihan bahasa EN/ID, kompres WebP, copy hero & About, audit & critique Impeccable (aksesibilitas, font baru, token warna, header HP, kunci fokus pop-up), proyek unggulan + diagram ekosistem, tombol WhatsApp per proyek, URL per proyek, screenshot dalam aplikasi dengan data contoh, proyek baru Wilma & Recording Transcription, grup skill baru.
 - **8 Des 2026** — PR #31 (merged): skill dirombak ke Contoh C (satu baris per grup, chip abu-abu tanpa garis, judul grup biru, urut abjad per bahasa) + file catatan ini dibuat.
 
+- **12 Des 2026** — Halaman coaching **TRANSFORM** ditambahkan di `/transform/` (https://yunuslau.github.io/transform/): filosofi, 6 fondasi (alur bernomor), core belief, mantra; switch EN | ID; selalu tema terang. Teks di `const T = {` (`en:` & `id:`).
+
 ## Status terakhir (8 Des 2026)
 - Semua PR sudah di-merge; situs live sesuai `main`. Tidak ada pekerjaan setengah jalan.
 - Pekerjaan **dihentikan sementara** atas permintaan pemilik. Lanjut berikutnya: pilih salah satu item Backlog di atas.
