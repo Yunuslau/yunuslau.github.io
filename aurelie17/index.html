@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Aurelie's sweet seventeen</title>
-<meta name="claude:search" content="A sweet seventeen birthday invitation in soft watercolor pink with a rose gold frame, script name, round childhood portrait and a ribbon bow. Guests tap an envelope to open it, see the date, time, venue map and pinkish dress code, then tap attending or not attending to RSVP through WhatsApp. Also known as an online birthday invite or RSVP page.">
+<meta name="claude:search" content="A sweet seventeen birthday invitation in soft watercolor pink with a rose gold frame, script name, round childhood portrait and a ribbon bow. Guests tap an envelope to open it, see the date, time, venue map and pinkish dress code, then choose attending or not attending and send the RSVP through WhatsApp. Also known as an online birthday invite or RSVP page.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Friday, 8 January 2027, 5 PM. Tap to open your invitation and RSVP.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yunuslau.github.io/aurelie17/">
@@ -42,18 +42,23 @@ h2{font:600 24px/1.2 "Serif Card",Georgia,serif;letter-spacing:.2em;padding-left
 .rsvp{margin-top:22px;scroll-margin-top:20px}
 form{display:grid;gap:12px;margin-top:12px}
 label{font-weight:600;display:grid;gap:6px;text-align:center}
-input{width:100%;font:400 18px/1.4 "Serif Card",Georgia,serif;text-align:center;color:var(--ink);background:#fffc;border:1.5px solid #eba6b8;border-radius:99px;padding:12px 18px}
-input:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px #fbc6d3}
+#guest{width:100%;font:400 18px/1.4 "Serif Card",Georgia,serif;text-align:center;color:var(--ink);background:#fffc;border:1.5px solid #eba6b8;border-radius:99px;padding:12px 18px}
+#guest:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px #fbc6d3}
 .two{display:grid;grid-template-columns:.86fr 1fr;gap:8px;font-size:16px;white-space:nowrap}
-.two a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:6px 8px;border-radius:99px;font-weight:600;line-height:1.1;text-decoration:none;border:1.5px solid var(--rose);transition:background .25s,transform .25s}
-.two a:active{transform:scale(.97)}
-.two .i{flex:none;width:24px;height:24px;padding:5px;border-radius:50%;background:#fff;color:var(--rose);stroke-width:2.6}
-#yes{background:var(--rose);color:#fff}#yes:hover{background:#a93d61}
-#no{background:var(--soft);border-color:#eba6b8}#no:hover{background:#f8bccb}
+.two div{position:relative;display:grid}
+.two input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.two label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 8px;border-radius:99px;font-weight:600;line-height:1.1;border:1.5px solid #eba6b8;background:#fffb;transition:background .25s,color .25s,border-color .25s}
+.two .i{flex:none;width:24px;height:24px;padding:5px;border-radius:50%;border:1.5px solid #eba6b8;background:#fff;color:#0000;stroke-width:3}
+.two input:checked+label{background:var(--rose);border-color:var(--rose);color:#fff}
+.two input:checked+label .i{border-color:#fff;color:var(--rose)}
+.two input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+.ask{text-align:center;font-weight:600;margin:4px 0 -4px}
+#send{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:6px;padding:8px 18px;border-radius:99px;font-weight:600;font-size:18px;text-align:center;text-decoration:none;background:#f3c3cf;color:#8a2f52;transition:background .3s,color .3s,transform .2s}
+#send.ready{background:var(--ink);color:#fff}#send.ready:hover{background:#6f2341}#send.ready:active{transform:scale(.98)}
 #msg{text-align:center;font-size:15.5px;min-height:1.35em;text-wrap:balance}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none;font-size:16px}
 .wa svg{width:24px;height:24px}
-@media(max-width:374px){.two a{font-size:15px;gap:5px}.facts{font-size:15.5px}}
+@media(max-width:374px){.two label{font-size:15px;gap:5px}.facts{font-size:15.5px}}
 @media(min-width:600px){body{padding:28px 0;font-size:19px}main{border-radius:14px;box-shadow:0 14px 44px #b0406a2e}}
 </style>
 <main id="inv">
@@ -69,11 +74,13 @@ input:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px #fbc6d3}
   <section class="rsvp" id="rsvp"><div class="rule"><h2>RSVP</h2></div>
    <form id="form" novalidate>
     <label for="guest">Your name<input type="text" id="guest" maxlength="80" autocomplete="name"></label>
-    <div class="two">
-     <a id="yes" data-a="Attending" target="_blank" rel="noopener" href="https://wa.me/6281299959779"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500L9.500 18L20 6.500"/></svg>Attending</a>
-     <a id="no" data-a="Not attending" target="_blank" rel="noopener" href="https://wa.me/6281299959779"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>Not attending</a>
+    <p class="ask" id="ask">Will you be there?</p>
+    <div class="two" role="radiogroup" aria-labelledby="ask">
+     <div><input type="radio" name="a" id="yes" value="Attending"><label for="yes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500L9.500 18L20 6.500"/></svg>Attending</label></div>
+     <div><input type="radio" name="a" id="no" value="Not attending"><label for="no"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500L9.500 18L20 6.500"/></svg>Not attending</label></div>
     </div>
-    <p id="msg" role="status">Your reply opens in WhatsApp. Just tap send.</p>
+    <a id="send" target="_blank" rel="noopener" href="https://wa.me/6281299959779">Send RSVP on WhatsApp</a>
+    <p id="msg" role="status">Write your name and choose one.</p>
    </form>
    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/6281299959779"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M3 21L4.300 16.500A9 9 0 1 1 7.700 19.800Z" stroke-linejoin="round"/><path d="M8.700 7.500C7.600 8.600 8.200 11 10.500 13.400C12.900 15.800 15.300 16.500 16.500 15.300L16.900 14.200L14.500 12.900L13.500 14C12.300 13.600 10.500 11.800 10.100 10.600L11.100 9.600L9.900 7.100Z" fill="currentColor" stroke="none"/></svg>+62 812-9995-9779</a>
   </section>
@@ -111,14 +118,24 @@ input:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 3px #fbc6d3}
 const $=i=>document.getElementById(i),R=document.documentElement,msg=$('msg');
 R.classList.add('js');$('inv').inert=true;
 $('open').addEventListener('click',()=>{R.classList.add('opened');$('inv').inert=false;setTimeout(()=>R.classList.add('done'),2300)},{once:true});
-const link=a=>'https://wa.me/6281299959779?text='+encodeURIComponent(`Hi! RSVP for Aurelie's Sweet 17th Birthday\nFriday, 8 January 2027, 5 PM\n\nName: ${$('guest').value.trim()}\nRSVP: ${a.dataset.a}`);
-const two=[$('yes'),$('no')],upd=()=>two.forEach(a=>a.href=link(a));
-$('guest').addEventListener('input',upd);upd();
-$('form').addEventListener('submit',e=>{e.preventDefault();msg.textContent='Now tap Attending or Not attending.'});
-two.forEach(a=>a.addEventListener('click',e=>{
+const pick=()=>document.querySelector('[name=a]:checked')?.value,send=$('send');
+const upd=()=>{
+ const n=$('guest').value.trim(),a=pick(),ok=n&&a;
+ send.classList.toggle('ready',!!ok);
+ send.href='https://wa.me/6281299959779?text='+encodeURIComponent(`Hi! RSVP for Aurelie's Sweet 17th Birthday
+Friday, 8 January 2027, 5 PM
+
+Name: ${n}
+RSVP: ${a||''}`);
+ msg.textContent=ok?'Tap the button, then tap send in WhatsApp.':a?'Now write your name.':n?'Now choose Attending or Not attending.':'Write your name and choose one.';
+};
+$('form').addEventListener('input',upd);$('form').addEventListener('change',upd);upd();
+$('form').addEventListener('submit',e=>{e.preventDefault();send.click()});
+send.addEventListener('click',e=>{
  if(!$('guest').value.trim()){e.preventDefault();msg.textContent='Please write your name first.';$('guest').focus();return}
- upd();msg.textContent='Tap send in WhatsApp to finish your RSVP.';
-}));
+ if(!pick()){e.preventDefault();msg.textContent='Please choose Attending or Not attending.';$('yes').focus();return}
+ msg.textContent='Tap send in WhatsApp to finish your RSVP.';
+});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
