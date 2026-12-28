@@ -74,6 +74,7 @@ Aturan edit aman: jangan hapus tanda kutip `'`, koma, atau kurung; tulis `’` (
 - **8 Des 2026** — PR #31 (merged): skill dirombak ke Contoh C (satu baris per grup, chip abu-abu tanpa garis, judul grup biru, urut abjad per bahasa) + file catatan ini dibuat.
 
 - **12 Des 2026** — Halaman coaching **TRANSFORM** ditambahkan di `/transform/` (https://yunuslau.github.io/transform/): filosofi, 6 fondasi (alur bernomor), core belief, mantra; switch EN | ID; selalu tema terang. Teks di `const T = {` (`en:` & `id:`).
+- **28 Des 2026** — Halaman undangan `/aurelie17/` ditambahkan (halaman mandiri, `noindex`, tidak ditautkan dari portfolio). Boleh dihapus setelah 8 Jan 2027.
 
 ## Status terakhir (8 Des 2026)
 - Semua PR sudah di-merge; situs live sesuai `main`. Tidak ada pekerjaan setengah jalan.
